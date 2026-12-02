@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090609">
+<title>NBD Arena | Buy. Hold. Dominate.</title>
+
+<style>
+:root {
+  --red:#ed1c2e;
+  --bright:#ff4050;
+  --black:#090609;
+  --panel:#180c11;
+  --line:#48202a;
+  --muted:#b99fa4;
+  --white:#fff5f5;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:radial-gradient(ellipse at top,#4b101b,transparent 45%),var(--black);
+  color:var(--white);
+  font-family:Arial, sans-serif;
+}
+.wrap {width:92%;max-width:1050px;margin:auto}
+header {
+  display:flex;justify-content:space-between;
+  align-items:center;padding:22px 0;
+}
+.logo {font-size:23px;font-weight:1000;letter-spacing:3px}
+.logo span {color:var(--red)}
+.status {
+  background:#300c14;color:#ff9aa3;
+  border:1px solid #85303c;border-radius:30px;
+  padding:8px 13px;font-size:11px;font-weight:bold;
+}
+.hero {
+  text-align:center;padding:40px 15px;
+  border:1px solid var(--line);border-radius:25px;
+  background:linear-gradient(145deg,#4b101b,#13090e 65%);
+  box-shadow:0 15px 60px #0008;
+}
+.eyebrow {color:#ff7884;font-size:11px;letter-spacing:4px;font-weight:bold}
+.demon {width:170px;height:150px;margin:12px auto}
+.demon svg {width:100%;height:100%;filter:drop-shadow(0 0 20px #ff152c88)}
+h1 {
+  font-size:clamp(38px,9vw,75px);
+  line-height:.95;letter-spacing:-3px;margin:12px 0;
+}
+h1 span {color:var(--bright)}
+.tagline {font-size:13px;letter-spacing:4px;font-weight:bold;color:#ffc3ca}
+.prize {
+  margin:28px auto 0;max-width:330px;
+  padding:20px;border-radius:18px;
+  background:linear-gradient(135deg,#8b1021,#27080e);
+  border:1px solid #f04454;
+}
+.prize small {display:block;letter-spacing:3px;color:#ffc1c7;font-weight:bold}
+.prize strong {font-size:55px;display:block}
+.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 35px}
+.stat,.card {
+  background:linear-gradient(145deg,#1d0e14,#11090d);
+  border:1px solid var(--line);border-radius:17px;padding:18px;
+}
+.stat strong {display:block;font-size:20px}
+.stat small {color:var(--muted);font-size:11px}
+section {margin:30px 0}
+.section-title {font-size:23px;margin-bottom:5px}
+.sub {color:var(--muted);font-size:13px;margin:0 0 16px}
+table {width:100%;border-collapse:collapse}
+th,td {padding:14px 8px;text-align:left;border-bottom:1px solid #3b2028;font-size:13px}
+th {font-size:10px;color:#d88c95;letter-spacing:2px}
+td:last-child,th:last-child {text-align:right}
+.rank {color:#ff6474;font-weight:bold}
+.wallet {font-family:monospace;color:#e8cdd1}
+.empty {text-align:center;color:var(--muted);padding:25px 5px}
+.notice {
+  background:#260d14;border:1px solid #7a2733;
+  color:#ffc0c6;padding:16px;border-radius:13px;
+  line-height:1.6;font-size:13px;
+}
+.rules {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rule {background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.rule b {display:block;margin-bottom:7px;color:#ff6574}
+.rule p {color:var(--muted);font-size:12px;line-height:1.5;margin:0}
+footer {text-align:center;border-top:1px solid var(--line);padding:30px 0;color:#8f747a;font-size:11px;letter-spacing:2px}
+@media(max-width:550px) {
+ .stats {gap:7px}
+ .stat {padding:13px 7px}
+ .stat strong {font-size:16px}
+ .stat small {font-size:9px}
+ .rules {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo"><span>NBD</span> ARENA</div>
+  <div class="status" id="status">PRE-LAUNCH</div>
+</header>
+
+<main>
+
+<div class="hero">
+  <div class="eyebrow">NAUGHTY BY DEFAULT PRESENTS</div>
+
+  <div class="demon">
+    <svg viewBox="0 0 180 150">
+      <path d="M54 48 C28 43 17 22 15 4 C37 19 53 17 66 31 L114 31 C127 17 143 19 165 4 C163 22 152 43 126 48" fill="#a70d20" stroke="#ff4050" stroke-width="4"/>
+      <path d="M43 62 L57 39 L72 50 L90 42 L108 50 L123 39 L137 62 L130 117 L110 139 L90 145 L70 139 L50 117Z" fill="#250b12" stroke="#e52a3c" stroke-width="4"/>
+      <path d="M57 77 L82 83 L72 96 L55 91Z M123 77 L98 83 L108 96 L125 91Z" fill="#ff263d"/>
+      <path d="M83 111 L97 111 L90 121Z" fill="#ff9aa3"/>
+      <path d="M70 128 L82 139 L90 127 L98 139 L110 128" fill="none" stroke="#ff4050" stroke-width="4"/>
+    </svg>
+  </div>
+
+  <h1>BUY. <span>HOLD.</span><br>DOMINATE.</h1>
+  <div class="tagline">THE NBD BUY & HOLD ARENA</div>
+
+  <div class="prize">
+    <small>TOTAL PRIZE POOL</small>
+    <strong id="prize">$600</strong>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong>$10</strong>
+    <small>MINIMUM BUY</small>
+  </div>
+  <div class="stat">
+    <strong>ETH</strong>
+    <small>BUY CURRENCY</small>
+  </div>
+  <div class="stat">
+    <strong>RH CHAIN</strong>
+    <small>NETWORK</small>
+  </div>
+</div>
+
+<section>
+  <h2 class="section-title">THE LEADERBOARD</h2>
+  <p class="sub">The biggest verified NBD buyers.</p>
+
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>RANK</th>
+          <th>WALLET</th>
+          <th>BUY VOLUME</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboard">
+        <tr><td colspan="3" class="empty">Loading leaderboard...</td></tr>
+      </tbody>
+    </table>
+    <p id="board-error" class="sub"></p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">ENTER THE ARENA</h2>
+  <p class="sub">Get ready to submit your qualifying purchase.</p>
+
+  <div class="card">
+    <div class="notice" id="entry-notice">
+      NBD is preparing for launch. Participant submissions will open once the token is live and automatic transaction verification is activated.
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">HOW TO QUALIFY</h2>
+  <p class="sub">Four steps to enter the competition.</p>
+
+  <div class="rules">
+    <div class="rule">
+      <b>01 — BUY NBD</b>
+      <p>Purchase NBD using ETH on Robinhood Chain through Pons.</p>
+    </div>
+    <div class="rule">
+      <b>02 — MINIMUM BUY</b>
+      <p>Each qualifying purchase must meet the $10 minimum.</p>
+    </div>
+    <div class="rule">
+      <b>03 — VERIFY</b>
+      <p>Submit your transaction hash, wallet, X username and Telegram username. The blockchain verifier will check your purchase.</p>
+    </div>
+    <div class="rule">
+      <b>04 — HOLD</b>
+      <p>Maintain the required NBD holding until the contest's announced qualification deadline.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  NBD ARENA · ROBINHOOD CHAIN · PONS
+  <br><br>
+  NAUGHTY BY DEFAULT
+</footer>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://gseachvpegtvnplsvfwo.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_AfoEXQKM6c8PIEsRoHN4ww_RKnLHwzT";
+
+const headers = {
+  "apikey": SUPABASE_KEY,
+  "Authorization": "Bearer " + SUPABASE_KEY
+};
+
+async function loadSettings() {
+  try {
+    const response = await fetch(
+      SUPABASE_URL +
+      "/rest/v1/nbd_contest_settings?select=*&id=eq.1",
+      {headers}
+    );
+
+    if (!response.ok) throw new Error("Settings unavailable");
+
+    const rows = await response.json();
+
+    if (!rows.length) return;
+
+    const settings = rows[0];
+
+    document.getElementById("prize").textContent =
+      "$" + Number(settings.prize_pool_usd || 600).toLocaleString();
+
+    document.getElementById("status").textContent =
+      settings.token_live ? "LIVE" : "PRE-LAUNCH";
+
+    document.getElementById("entry-notice").textContent =
+      settings.submissions_open
+      ? "Submissions are configured as open, but entry remains disabled until the automatic blockchain verification function is connected."
+      : "NBD is preparing for launch. Participant submissions will open once the token is live and automatic transaction verification is activated.";
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+async function loadLeaderboard() {
+  const board = document.getElementById("leaderboard");
+  const errorText = document.getElementById("board-error");
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL +
+      "/rest/v1/nbd_public_leaderboard?select=wallet_address,total_usd,entries_count&order=total_usd.desc&limit=50",
+      {headers}
+    );
+
+    if (!response.ok) {
+      throw new Error("Leaderboard access unavailable");
+    }
+
+    const rows = await response.json();
+
+    if (!rows.length) {
+      board.innerHTML =
+        '<tr><td colspan="3" class="empty">No verified buyers yet.</td></tr>';
+      return;
+    }
+
+    board.innerHTML = rows.map((entry, index) => {
+      const wallet = entry.wallet_address || "";
+      const shortWallet = wallet.length > 15
+        ? wallet.slice(0,7) + "..." + wallet.slice(-6)
+        : wallet;
+
+      return `
+        <tr>
+          <td class="rank">#${index + 1}</td>
+          <td class="wallet">${escapeHTML(shortWallet)}</td>
+          <td>$${Number(entry.total_usd || 0).toFixed(2)}</td>
+        </tr>
+      `;
+    }).join("");
+
+  } catch (error) {
+    board.innerHTML =
+      '<tr><td colspan="3" class="empty">Leaderboard connection pending.</td></tr>';
+
+    errorText.textContent =
+      "Check public access permissions for the leaderboard view.";
+
+    console.error(error);
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[character]);
+}
+
+loadSettings();
+loadLeaderboard();
+
+// Refresh the leaderboard every 30 seconds.
+setInterval(loadLeaderboard, 30000);
+</script>
+
+</body>
+</html>
