@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,78 +20,223 @@
 * {box-sizing:border-box}
 body {
   margin:0;
-  background:radial-gradient(ellipse at top,#4b101b,transparent 45%),var(--black);
+  background:
+    radial-gradient(ellipse at 50% 0%,#67101f 0%,transparent 42%),
+    radial-gradient(ellipse at 50% 45%,#1b080e 0%,transparent 65%),
+    var(--black);
   color:var(--white);
-  font-family:Arial, sans-serif;
+  font-family:Arial,sans-serif;
 }
 .wrap {width:92%;max-width:1050px;margin:auto}
 header {
-  display:flex;justify-content:space-between;
-  align-items:center;padding:22px 0;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 0;
 }
-.logo {font-size:23px;font-weight:1000;letter-spacing:3px}
+.logo {
+  font-size:23px;
+  font-weight:1000;
+  letter-spacing:3px;
+}
 .logo span {color:var(--red)}
 .status {
-  background:#300c14;color:#ff9aa3;
-  border:1px solid #85303c;border-radius:30px;
-  padding:8px 13px;font-size:11px;font-weight:bold;
+  background:#300c14;
+  color:#ff9aa3;
+  border:1px solid #85303c;
+  border-radius:30px;
+  padding:8px 13px;
+  font-size:11px;
+  font-weight:bold;
 }
 .hero {
-  text-align:center;padding:40px 15px;
-  border:1px solid var(--line);border-radius:25px;
-  background:linear-gradient(145deg,#4b101b,#13090e 65%);
-  box-shadow:0 15px 60px #0008;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:45px 15px 35px;
+  border:1px solid var(--line);
+  border-radius:25px;
+  background:
+    radial-gradient(ellipse at 50% 35%,#6b1020 0%,transparent 50%),
+    linear-gradient(145deg,#3b0b16,#13090e 70%);
+  box-shadow:0 15px 60px #000b, inset 0 0 35px #ed1c2e12;
 }
-.eyebrow {color:#ff7884;font-size:11px;letter-spacing:4px;font-weight:bold}
-.demon {width:170px;height:150px;margin:12px auto}
-.demon svg {width:100%;height:100%;filter:drop-shadow(0 0 20px #ff152c88)}
+.hero:before,.hero:after {
+  content:"";
+  position:absolute;
+  width:180px;
+  height:180px;
+  border:1px solid #ed1c2e20;
+  border-radius:50%;
+  pointer-events:none;
+}
+.hero:before {top:-100px;left:-90px}
+.hero:after {bottom:-120px;right:-80px}
+.eyebrow {
+  color:#ff7884;
+  font-size:11px;
+  letter-spacing:4px;
+  font-weight:bold;
+}
+.demon {
+  width:210px;
+  height:175px;
+  margin:15px auto;
+  position:relative;
+  filter:drop-shadow(0 0 18px #ff152c88);
+}
+.demon svg {width:100%;height:100%}
 h1 {
   font-size:clamp(38px,9vw,75px);
-  line-height:.95;letter-spacing:-3px;margin:12px 0;
+  line-height:.95;
+  letter-spacing:-3px;
+  margin:12px 0;
+  font-weight:1000;
 }
 h1 span {color:var(--bright)}
-.tagline {font-size:13px;letter-spacing:4px;font-weight:bold;color:#ffc3ca}
+.tagline {
+  font-size:13px;
+  letter-spacing:4px;
+  font-weight:bold;
+  color:#ffc3ca;
+}
 .prize {
-  margin:28px auto 0;max-width:330px;
-  padding:20px;border-radius:18px;
+  margin:28px auto 0;
+  max-width:330px;
+  padding:20px;
+  border-radius:18px;
   background:linear-gradient(135deg,#8b1021,#27080e);
   border:1px solid #f04454;
+  box-shadow:0 0 30px #ed1c2e22;
 }
-.prize small {display:block;letter-spacing:3px;color:#ffc1c7;font-weight:bold}
-.prize strong {font-size:55px;display:block}
-.stats {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 35px}
+.prize small {
+  display:block;
+  letter-spacing:3px;
+  color:#ffc1c7;
+  font-weight:bold;
+}
+.prize strong {
+  font-size:55px;
+  display:block;
+  text-shadow:0 0 20px #ff405055;
+}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:18px 0 35px;
+}
 .stat,.card {
   background:linear-gradient(145deg,#1d0e14,#11090d);
-  border:1px solid var(--line);border-radius:17px;padding:18px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:18px;
 }
-.stat strong {display:block;font-size:20px}
-.stat small {color:var(--muted);font-size:11px}
-section {margin:30px 0}
-.section-title {font-size:23px;margin-bottom:5px}
-.sub {color:var(--muted);font-size:13px;margin:0 0 16px}
-table {width:100%;border-collapse:collapse}
-th,td {padding:14px 8px;text-align:left;border-bottom:1px solid #3b2028;font-size:13px}
-th {font-size:10px;color:#d88c95;letter-spacing:2px}
+.stat {text-align:center}
+.stat strong {
+  display:block;
+  font-size:20px;
+}
+.stat small {
+  color:var(--muted);
+  font-size:11px;
+}
+section {margin:32px 0}
+.section-title {
+  font-size:23px;
+  margin-bottom:5px;
+  letter-spacing:.5px;
+}
+.sub {
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 16px;
+}
+.card {
+  overflow-x:auto;
+  box-shadow:0 8px 25px #0004;
+}
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:300px;
+}
+th,td {
+  padding:15px 8px;
+  text-align:left;
+  border-bottom:1px solid #3b2028;
+  font-size:13px;
+}
+th {
+  font-size:10px;
+  color:#d88c95;
+  letter-spacing:2px;
+}
 td:last-child,th:last-child {text-align:right}
-.rank {color:#ff6474;font-weight:bold}
-.wallet {font-family:monospace;color:#e8cdd1}
-.empty {text-align:center;color:var(--muted);padding:25px 5px}
-.notice {
-  background:#260d14;border:1px solid #7a2733;
-  color:#ffc0c6;padding:16px;border-radius:13px;
-  line-height:1.6;font-size:13px;
+tbody tr:last-child td {border-bottom:none}
+tbody tr:hover {background:#ed1c2e0b}
+.rank {
+  color:#ff6474;
+  font-weight:bold;
 }
-.rules {display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.rule {background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
-.rule b {display:block;margin-bottom:7px;color:#ff6574}
-.rule p {color:var(--muted);font-size:12px;line-height:1.5;margin:0}
-footer {text-align:center;border-top:1px solid var(--line);padding:30px 0;color:#8f747a;font-size:11px;letter-spacing:2px}
+.wallet {
+  font-family:monospace;
+  color:#e8cdd1;
+}
+.empty {
+  text-align:center;
+  color:var(--muted);
+  padding:25px 5px;
+}
+.notice {
+  background:#260d14;
+  border:1px solid #7a2733;
+  color:#ffc0c6;
+  padding:16px;
+  border-radius:13px;
+  line-height:1.7;
+  font-size:13px;
+}
+.rules {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+}
+.rule {
+  background:linear-gradient(145deg,#1d0e14,#11090d);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:18px;
+}
+.rule b {
+  display:block;
+  margin-bottom:7px;
+  color:#ff6574;
+  font-size:13px;
+}
+.rule p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+  margin:0;
+}
+footer {
+  text-align:center;
+  border-top:1px solid var(--line);
+  padding:30px 0;
+  color:#8f747a;
+  font-size:11px;
+  letter-spacing:2px;
+  line-height:1.6;
+}
 @media(max-width:550px) {
- .stats {gap:7px}
- .stat {padding:13px 7px}
- .stat strong {font-size:16px}
- .stat small {font-size:9px}
- .rules {grid-template-columns:1fr}
+  .stats {gap:7px}
+  .stat {padding:13px 7px}
+  .stat strong {font-size:16px}
+  .stat small {font-size:9px}
+  .rules {grid-template-columns:1fr}
+  .hero {padding:35px 12px}
+  .tagline {font-size:11px;letter-spacing:2px}
 }
 </style>
 </head>
@@ -110,12 +255,34 @@ footer {text-align:center;border-top:1px solid var(--line);padding:30px 0;color:
   <div class="eyebrow">NAUGHTY BY DEFAULT PRESENTS</div>
 
   <div class="demon">
-    <svg viewBox="0 0 180 150">
-      <path d="M54 48 C28 43 17 22 15 4 C37 19 53 17 66 31 L114 31 C127 17 143 19 165 4 C163 22 152 43 126 48" fill="#a70d20" stroke="#ff4050" stroke-width="4"/>
-      <path d="M43 62 L57 39 L72 50 L90 42 L108 50 L123 39 L137 62 L130 117 L110 139 L90 145 L70 139 L50 117Z" fill="#250b12" stroke="#e52a3c" stroke-width="4"/>
-      <path d="M57 77 L82 83 L72 96 L55 91Z M123 77 L98 83 L108 96 L125 91Z" fill="#ff263d"/>
+    <svg viewBox="0 0 180 150" role="img" aria-label="NBD demon mascot">
+      <defs>
+        <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff5968"/>
+          <stop offset="100%" stop-color="#750817"/>
+        </linearGradient>
+        <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4b101b"/>
+          <stop offset="100%" stop-color="#12070b"/>
+        </linearGradient>
+      </defs>
+
+      <path d="M54 48 C28 43 17 22 15 4 C37 19 53 17 66 31 L114 31 C127 17 143 19 165 4 C163 22 152 43 126 48"
+        fill="url(#horn)" stroke="#ff4050" stroke-width="4"/>
+
+      <path d="M43 62 L57 39 L72 50 L90 42 L108 50 L123 39 L137 62 L130 117 L110 139 L90 145 L70 139 L50 117Z"
+        fill="url(#face)" stroke="#e52a3c" stroke-width="4"/>
+
+      <path d="M57 77 L82 83 L72 96 L55 91Z M123 77 L98 83 L108 96 L125 91Z"
+        fill="#ff263d"/>
+
       <path d="M83 111 L97 111 L90 121Z" fill="#ff9aa3"/>
-      <path d="M70 128 L82 139 L90 127 L98 139 L110 128" fill="none" stroke="#ff4050" stroke-width="4"/>
+
+      <path d="M70 128 L82 139 L90 127 L98 139 L110 128"
+        fill="none" stroke="#ff4050" stroke-width="4"/>
+
+      <path d="M47 103 L35 119 M133 103 L145 119"
+        stroke="#a70d20" stroke-width="3" stroke-linecap="round"/>
     </svg>
   </div>
 
@@ -157,7 +324,9 @@ footer {text-align:center;border-top:1px solid var(--line);padding:30px 0;color:
         </tr>
       </thead>
       <tbody id="leaderboard">
-        <tr><td colspan="3" class="empty">Loading leaderboard...</td></tr>
+        <tr>
+          <td colspan="3" class="empty">Loading leaderboard...</td>
+        </tr>
       </tbody>
     </table>
     <p id="board-error" class="sub"></p>
@@ -184,17 +353,20 @@ footer {text-align:center;border-top:1px solid var(--line);padding:30px 0;color:
       <b>01 — BUY NBD</b>
       <p>Purchase NBD using ETH on Robinhood Chain through Pons.</p>
     </div>
+
     <div class="rule">
       <b>02 — MINIMUM BUY</b>
       <p>Each qualifying purchase must meet the $10 minimum.</p>
     </div>
+
     <div class="rule">
       <b>03 — VERIFY</b>
-      <p>Submit your transaction hash, wallet, X username and Telegram username. The blockchain verifier will check your purchase.</p>
+      <p>Submit your transaction hash, wallet address, X username and Telegram username. The blockchain verifier will check your purchase.</p>
     </div>
+
     <div class="rule">
-      <b>04 — HOLD</b>
-      <p>Maintain the required NBD holding until the contest's announced qualification deadline.</p>
+      <b>04 — HOLD UNTIL GRADUATION</b>
+      <p>You must hold your NBD until the token graduates from the bonding curve. Selling before graduation disqualifies the qualifying purchase.</p>
     </div>
   </div>
 </section>
@@ -229,7 +401,9 @@ async function loadSettings() {
       {headers}
     );
 
-    if (!response.ok) throw new Error("Settings unavailable");
+    if (!response.ok) {
+      throw new Error("Settings unavailable");
+    }
 
     const rows = await response.json();
 
@@ -244,11 +418,12 @@ async function loadSettings() {
       settings.token_live ? "LIVE" : "PRE-LAUNCH";
 
     document.getElementById("entry-notice").textContent =
-      settings.submissions_open
-      ? "Submissions are configured as open, but entry remains disabled until the automatic blockchain verification function is connected."
+      settings.token_live && settings.submissions_open
+      ? "The contest is marked as open, but submissions remain disabled until automatic blockchain verification is connected."
       : "NBD is preparing for launch. Participant submissions will open once the token is live and automatic transaction verification is activated.";
+
   } catch (error) {
-    console.error(error);
+    console.error("Settings error:", error);
   }
 }
 
@@ -272,11 +447,13 @@ async function loadLeaderboard() {
     if (!rows.length) {
       board.innerHTML =
         '<tr><td colspan="3" class="empty">No verified buyers yet.</td></tr>';
+      errorText.textContent = "";
       return;
     }
 
     board.innerHTML = rows.map((entry, index) => {
       const wallet = entry.wallet_address || "";
+
       const shortWallet = wallet.length > 15
         ? wallet.slice(0,7) + "..." + wallet.slice(-6)
         : wallet;
@@ -290,6 +467,8 @@ async function loadLeaderboard() {
       `;
     }).join("");
 
+    errorText.textContent = "";
+
   } catch (error) {
     board.innerHTML =
       '<tr><td colspan="3" class="empty">Leaderboard connection pending.</td></tr>';
@@ -297,7 +476,7 @@ async function loadLeaderboard() {
     errorText.textContent =
       "Check public access permissions for the leaderboard view.";
 
-    console.error(error);
+    console.error("Leaderboard error:", error);
   }
 }
 
@@ -314,7 +493,7 @@ function escapeHTML(value) {
 loadSettings();
 loadLeaderboard();
 
-// Refresh the leaderboard every 30 seconds.
+// Refresh leaderboard every 30 seconds.
 setInterval(loadLeaderboard, 30000);
 </script>
 
