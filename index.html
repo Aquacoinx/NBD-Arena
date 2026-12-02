@@ -17,29 +17,37 @@
   --muted:#b99fa4;
   --white:#fff5f5;
 }
+
 * {box-sizing:border-box}
+
 body {
   margin:0;
   background:
-    radial-gradient(ellipse at 50% 0%,#67101f 0%,transparent 42%),
-    radial-gradient(ellipse at 50% 45%,#1b080e 0%,transparent 65%),
-    var(--black);
+    radial-gradient(ellipse at 50% 0%,#68101e 0%,transparent 40%),
+    radial-gradient(ellipse at 10% 55%,#350711 0%,transparent 40%),
+    #090609;
   color:var(--white);
   font-family:Arial,sans-serif;
+  overflow-x:hidden;
 }
+
 .wrap {width:92%;max-width:1050px;margin:auto}
+
 header {
   display:flex;
   justify-content:space-between;
   align-items:center;
   padding:22px 0;
 }
+
 .logo {
   font-size:23px;
   font-weight:1000;
   letter-spacing:3px;
 }
+
 .logo span {color:var(--red)}
+
 .status {
   background:#300c14;
   color:#ff9aa3;
@@ -49,145 +57,279 @@ header {
   font-size:11px;
   font-weight:bold;
 }
+
 .hero {
   position:relative;
   overflow:hidden;
   text-align:center;
-  padding:45px 15px 35px;
-  border:1px solid var(--line);
+  padding:40px 15px 35px;
+  border:1px solid #762330;
   border-radius:25px;
   background:
-    radial-gradient(ellipse at 50% 35%,#6b1020 0%,transparent 50%),
-    linear-gradient(145deg,#3b0b16,#13090e 70%);
-  box-shadow:0 15px 60px #000b, inset 0 0 35px #ed1c2e12;
+    radial-gradient(ellipse at 50% 38%,#8d1025 0%,#3b0a15 35%,transparent 72%),
+    linear-gradient(145deg,#270710,#0d070b 75%);
+  box-shadow:
+    0 20px 70px #000b,
+    0 0 35px #ed1c2e18,
+    inset 0 0 45px #ed1c2e13;
 }
-.hero:before,.hero:after {
+
+.hero:before {
   content:"";
   position:absolute;
-  width:180px;
-  height:180px;
-  border:1px solid #ed1c2e20;
-  border-radius:50%;
+  inset:0;
+  background:repeating-linear-gradient(
+    115deg,
+    transparent 0px,
+    transparent 45px,
+    #ff405006 46px,
+    transparent 47px
+  );
   pointer-events:none;
 }
-.hero:before {top:-100px;left:-90px}
-.hero:after {bottom:-120px;right:-80px}
+
+.hero:after {
+  content:"";
+  position:absolute;
+  width:350px;
+  height:350px;
+  border:1px solid #ff405020;
+  border-radius:50%;
+  top:70px;
+  left:50%;
+  transform:translateX(-50%);
+  box-shadow:0 0 50px #ed1c2e15,inset 0 0 50px #ed1c2e10;
+  pointer-events:none;
+}
+
+.hero-content {
+  position:relative;
+  z-index:2;
+}
+
 .eyebrow {
-  color:#ff7884;
+  color:#ff9aa3;
   font-size:11px;
-  letter-spacing:4px;
+  letter-spacing:5px;
   font-weight:bold;
 }
-.demon {
-  width:210px;
-  height:175px;
-  margin:15px auto;
+
+.art-stage {
   position:relative;
-  filter:drop-shadow(0 0 18px #ff152c88);
+  width:100%;
+  max-width:390px;
+  height:270px;
+  margin:5px auto 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
-.demon svg {width:100%;height:100%}
+
+.art-glow {
+  position:absolute;
+  width:190px;
+  height:190px;
+  border-radius:50%;
+  background:#ed1c2e;
+  filter:blur(75px);
+  opacity:.48;
+  animation:pulse 3s infinite alternate;
+}
+
+.mascot {
+  position:relative;
+  width:100%;
+  max-width:320px;
+  height:260px;
+  filter:drop-shadow(0 0 18px #ff152c66);
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-9px)}
+}
+
+@keyframes pulse {
+  from {opacity:.28;transform:scale(.85)}
+  to {opacity:.6;transform:scale(1.15)}
+}
+
+@keyframes eyeGlow {
+  0%,100% {filter:drop-shadow(0 0 4px #ff263d)}
+  50% {filter:drop-shadow(0 0 13px #ff263d)}
+}
+
+@keyframes flicker {
+  0%,100% {opacity:.8}
+  50% {opacity:1}
+}
+
+.energy {
+  position:absolute;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.energy span {
+  position:absolute;
+  width:4px;
+  height:4px;
+  background:#ff6675;
+  border-radius:50%;
+  box-shadow:0 0 12px #ff4050;
+  animation:flicker 2s infinite;
+}
+
+.energy span:nth-child(1){top:20%;left:15%}
+.energy span:nth-child(2){top:65%;left:8%;animation-delay:.5s}
+.energy span:nth-child(3){top:30%;right:12%;animation-delay:1s}
+.energy span:nth-child(4){bottom:15%;right:20%;animation-delay:.8s}
+.energy span:nth-child(5){top:12%;right:35%;animation-delay:.3s}
+
 h1 {
-  font-size:clamp(38px,9vw,75px);
-  line-height:.95;
+  font-size:clamp(39px,9vw,76px);
+  line-height:.92;
   letter-spacing:-3px;
-  margin:12px 0;
+  margin:0;
   font-weight:1000;
+  text-transform:uppercase;
+  text-shadow:0 5px 0 #550713,0 10px 25px #000;
 }
-h1 span {color:var(--bright)}
+
+h1 .silver {
+  background:linear-gradient(
+    180deg,#fff 0%,#ffbdc4 30%,#d6d0d2 50%,#fff 65%,#8e7d80 100%
+  );
+  color:transparent;
+  background-clip:text;
+  -webkit-background-clip:text;
+}
+
+h1 .red {color:#ff4050}
+
 .tagline {
-  font-size:13px;
+  font-size:12px;
   letter-spacing:4px;
   font-weight:bold;
   color:#ffc3ca;
+  margin-top:17px;
 }
+
 .prize {
   margin:28px auto 0;
-  max-width:330px;
+  max-width:370px;
   padding:20px;
   border-radius:18px;
-  background:linear-gradient(135deg,#8b1021,#27080e);
+  background:
+    radial-gradient(circle at 50% 0%,#ed1c2e55,transparent 75%),
+    linear-gradient(135deg,#651020,#21070e);
   border:1px solid #f04454;
-  box-shadow:0 0 30px #ed1c2e22;
+  box-shadow:0 0 35px #ed1c2e30,inset 0 0 25px #ff405010;
+  position:relative;
 }
+
 .prize small {
   display:block;
-  letter-spacing:3px;
+  letter-spacing:4px;
   color:#ffc1c7;
   font-weight:bold;
+  font-size:11px;
 }
+
 .prize strong {
-  font-size:55px;
+  font-size:clamp(48px,10vw,65px);
   display:block;
-  text-shadow:0 0 20px #ff405055;
+  color:white;
+  text-shadow:0 0 22px #ff405077;
+  margin:5px 0;
 }
+
+.prize-label {
+  font-size:10px;
+  color:#ff9aa3;
+  letter-spacing:3px;
+}
+
 .stats {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:12px;
   margin:18px 0 35px;
 }
+
 .stat,.card {
   background:linear-gradient(145deg,#1d0e14,#11090d);
   border:1px solid var(--line);
   border-radius:17px;
   padding:18px;
 }
+
 .stat {text-align:center}
+
 .stat strong {
   display:block;
   font-size:20px;
+  color:#fff;
 }
+
 .stat small {
   color:var(--muted);
   font-size:11px;
 }
+
 section {margin:32px 0}
+
 .section-title {
   font-size:23px;
   margin-bottom:5px;
   letter-spacing:.5px;
 }
+
 .sub {
   color:var(--muted);
   font-size:13px;
   margin:0 0 16px;
 }
+
 .card {
   overflow-x:auto;
   box-shadow:0 8px 25px #0004;
 }
+
 table {
   width:100%;
   border-collapse:collapse;
   min-width:300px;
 }
+
 th,td {
   padding:15px 8px;
   text-align:left;
   border-bottom:1px solid #3b2028;
   font-size:13px;
 }
+
 th {
   font-size:10px;
   color:#d88c95;
   letter-spacing:2px;
 }
+
 td:last-child,th:last-child {text-align:right}
 tbody tr:last-child td {border-bottom:none}
 tbody tr:hover {background:#ed1c2e0b}
-.rank {
-  color:#ff6474;
-  font-weight:bold;
-}
-.wallet {
-  font-family:monospace;
-  color:#e8cdd1;
-}
+
+.rank {color:#ff6474;font-weight:bold}
+.wallet {font-family:monospace;color:#e8cdd1}
+
 .empty {
   text-align:center;
   color:var(--muted);
   padding:25px 5px;
 }
+
 .notice {
   background:#260d14;
   border:1px solid #7a2733;
@@ -197,29 +339,34 @@ tbody tr:hover {background:#ed1c2e0b}
   line-height:1.7;
   font-size:13px;
 }
+
 .rules {
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:12px;
 }
+
 .rule {
   background:linear-gradient(145deg,#1d0e14,#11090d);
   border:1px solid var(--line);
   border-radius:14px;
   padding:18px;
 }
+
 .rule b {
   display:block;
   margin-bottom:7px;
   color:#ff6574;
   font-size:13px;
 }
+
 .rule p {
   color:var(--muted);
   font-size:12px;
   line-height:1.6;
   margin:0;
 }
+
 footer {
   text-align:center;
   border-top:1px solid var(--line);
@@ -229,14 +376,17 @@ footer {
   letter-spacing:2px;
   line-height:1.6;
 }
+
 @media(max-width:550px) {
   .stats {gap:7px}
   .stat {padding:13px 7px}
   .stat strong {font-size:16px}
   .stat small {font-size:9px}
   .rules {grid-template-columns:1fr}
-  .hero {padding:35px 12px}
-  .tagline {font-size:11px;letter-spacing:2px}
+  .hero {padding:32px 12px}
+  .tagline {font-size:10px;letter-spacing:2px}
+  .art-stage {height:235px}
+  .mascot {height:225px}
 }
 </style>
 </head>
@@ -252,47 +402,196 @@ footer {
 <main>
 
 <div class="hero">
+<div class="hero-content">
+
   <div class="eyebrow">NAUGHTY BY DEFAULT PRESENTS</div>
 
-  <div class="demon">
-    <svg viewBox="0 0 180 150" role="img" aria-label="NBD demon mascot">
+  <!-- ORIGINAL NBD MASCOT - BUILT INTO THE HTML -->
+  <div class="art-stage">
+
+    <div class="art-glow"></div>
+
+    <div class="energy">
+      <span></span><span></span><span></span>
+      <span></span><span></span>
+    </div>
+
+    <svg class="mascot" viewBox="0 0 320 260"
+         xmlns="http://www.w3.org/2000/svg"
+         role="img" aria-label="Original NBD red demon mascot">
+
       <defs>
-        <linearGradient id="horn" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ff5968"/>
-          <stop offset="100%" stop-color="#750817"/>
+        <linearGradient id="horns" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffb0b7"/>
+          <stop offset="35%" stop-color="#ff4050"/>
+          <stop offset="100%" stop-color="#710817"/>
         </linearGradient>
-        <linearGradient id="face" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#4b101b"/>
-          <stop offset="100%" stop-color="#12070b"/>
+
+        <linearGradient id="skin" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stop-color="#b51b32"/>
+          <stop offset="35%" stop-color="#621020"/>
+          <stop offset="100%" stop-color="#10060b"/>
         </linearGradient>
+
+        <linearGradient id="armor" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ff6473"/>
+          <stop offset="50%" stop-color="#8a1022"/>
+          <stop offset="100%" stop-color="#26060d"/>
+        </linearGradient>
+
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="50%" stop-color="#b8a2a6"/>
+          <stop offset="100%" stop-color="#554147"/>
+        </linearGradient>
+
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
       </defs>
 
-      <path d="M54 48 C28 43 17 22 15 4 C37 19 53 17 66 31 L114 31 C127 17 143 19 165 4 C163 22 152 43 126 48"
-        fill="url(#horn)" stroke="#ff4050" stroke-width="4"/>
+      <!-- Back spikes -->
+      <path d="M91 114 L49 72 L82 127Z"
+            fill="#5c0b19" stroke="#e92b41" stroke-width="3"/>
+      <path d="M229 114 L271 72 L238 127Z"
+            fill="#5c0b19" stroke="#e92b41" stroke-width="3"/>
 
-      <path d="M43 62 L57 39 L72 50 L90 42 L108 50 L123 39 L137 62 L130 117 L110 139 L90 145 L70 139 L50 117Z"
-        fill="url(#face)" stroke="#e52a3c" stroke-width="4"/>
+      <!-- Left horn -->
+      <path d="M111 69 C75 67 53 39 42 8
+               C73 29 100 19 133 55Z"
+            fill="url(#horns)" stroke="#ff6978" stroke-width="4"/>
 
-      <path d="M57 77 L82 83 L72 96 L55 91Z M123 77 L98 83 L108 96 L125 91Z"
-        fill="#ff263d"/>
+      <!-- Right horn -->
+      <path d="M209 69 C245 67 267 39 278 8
+               C247 29 220 19 187 55Z"
+            fill="url(#horns)" stroke="#ff6978" stroke-width="4"/>
 
-      <path d="M83 111 L97 111 L90 121Z" fill="#ff9aa3"/>
+      <!-- Head -->
+      <path d="M87 61 L110 39 L136 52
+               L160 38 L184 52 L210 39
+               L233 61 L245 126
+               L224 190 L191 224
+               L160 239 L129 224
+               L96 190 L75 126Z"
+            fill="url(#skin)"
+            stroke="#ed3146" stroke-width="5"/>
 
-      <path d="M70 128 L82 139 L90 127 L98 139 L110 128"
-        fill="none" stroke="#ff4050" stroke-width="4"/>
+      <!-- Forehead armor -->
+      <path d="M111 64 L160 48 L209 64
+               L190 91 L160 80 L130 91Z"
+            fill="url(#armor)" stroke="#ff5668" stroke-width="2"/>
 
-      <path d="M47 103 L35 119 M133 103 L145 119"
-        stroke="#a70d20" stroke-width="3" stroke-linecap="round"/>
+      <!-- Forehead mark -->
+      <path d="M160 61 L149 81 L160 93 L171 81Z"
+            fill="#ff4050"/>
+
+      <!-- Left brow -->
+      <path d="M91 99 L137 105 L123 119
+               L91 114Z"
+            fill="#16060b" stroke="#ff5364" stroke-width="3"/>
+
+      <!-- Right brow -->
+      <path d="M229 99 L183 105 L197 119
+               L229 114Z"
+            fill="#16060b" stroke="#ff5364" stroke-width="3"/>
+
+      <!-- Eyes -->
+      <path d="M103 116 L138 120 L126 137
+               L100 132Z"
+            fill="#ff273f" filter="url(#glow)"/>
+
+      <path d="M217 116 L182 120 L194 137
+               L220 132Z"
+            fill="#ff273f" filter="url(#glow)"/>
+
+      <!-- Eye pupils -->
+      <path d="M119 119 L128 120 L123 134Z" fill="#fff"/>
+      <path d="M201 119 L192 120 L197 134Z" fill="#fff"/>
+
+      <!-- Nose -->
+      <path d="M153 137 L167 137 L160 151Z"
+            fill="#24060c" stroke="#e52b40" stroke-width="2"/>
+
+      <!-- Cheek armor -->
+      <path d="M89 145 L123 152 L112 178
+               L91 168Z"
+            fill="url(#armor)" stroke="#f03b50" stroke-width="2"/>
+
+      <path d="M231 145 L197 152 L208 178
+               L229 168Z"
+            fill="url(#armor)" stroke="#f03b50" stroke-width="2"/>
+
+      <!-- Mouth -->
+      <path d="M120 174 Q160 195 200 174
+               L188 207 L160 218 L132 207Z"
+            fill="#090307" stroke="#ff4050" stroke-width="3"/>
+
+      <!-- Teeth -->
+      <path d="M130 177 L143 184 L143 196Z
+               M190 177 L177 184 L177 196Z
+               M150 185 L160 189 L170 185 L160 203Z"
+            fill="#fff0f0"/>
+
+      <!-- Neck armor -->
+      <path d="M116 208 L139 222 L160 233
+               L181 222 L204 208 L192 244
+               L160 255 L128 244Z"
+            fill="#280810" stroke="#a91b31" stroke-width="3"/>
+
+      <!-- Metallic NBD badge -->
+      <path d="M130 222 L160 229 L190 222
+               L184 242 L160 248 L136 242Z"
+            fill="url(#metal)" stroke="#ff5263" stroke-width="2"/>
+
+      <path d="M142 230 L142 241 L147 241
+               L147 235 L153 241 L158 241
+               L158 230 L153 230 L153 236
+               L147 230Z"
+            fill="#300914"/>
+
+      <path d="M162 230 L162 241 L175 241
+               L175 237 L167 237 L167 235
+               L174 235 L174 231 L167 231
+               L167 230Z"
+            fill="#300914"/>
+
+      <!-- Side details -->
+      <path d="M81 137 L67 151 L81 154"
+            fill="none" stroke="#ff6474" stroke-width="3"/>
+      <path d="M239 137 L253 151 L239 154"
+            fill="none" stroke="#ff6474" stroke-width="3"/>
+
+      <!-- Highlight -->
+      <path d="M111 72 L125 62"
+            stroke="#ff9ba5" stroke-width="3"
+            stroke-linecap="round" opacity=".8"/>
+
+      <path d="M209 72 L195 62"
+            stroke="#ff9ba5" stroke-width="3"
+            stroke-linecap="round" opacity=".8"/>
+
     </svg>
   </div>
 
-  <h1>BUY. <span>HOLD.</span><br>DOMINATE.</h1>
+  <h1>
+    <span class="silver">BUY.</span>
+    <span class="red">HOLD.</span><br>
+    <span class="silver">DOMINATE.</span>
+  </h1>
+
   <div class="tagline">THE NBD BUY & HOLD ARENA</div>
 
   <div class="prize">
     <small>TOTAL PRIZE POOL</small>
     <strong id="prize">$600</strong>
+    <div class="prize-label">ONE ARENA. ONE COMMUNITY.</div>
   </div>
+
+</div>
 </div>
 
 <div class="stats">
@@ -349,6 +648,7 @@ footer {
   <p class="sub">Four steps to enter the competition.</p>
 
   <div class="rules">
+
     <div class="rule">
       <b>01 — BUY NBD</b>
       <p>Purchase NBD using ETH on Robinhood Chain through Pons.</p>
@@ -368,6 +668,7 @@ footer {
       <b>04 — HOLD UNTIL GRADUATION</b>
       <p>You must hold your NBD until the token graduates from the bonding curve. Selling before graduation disqualifies the qualifying purchase.</p>
     </div>
+
   </div>
 </section>
 
@@ -493,7 +794,6 @@ function escapeHTML(value) {
 loadSettings();
 loadLeaderboard();
 
-// Refresh leaderboard every 30 seconds.
 setInterval(loadLeaderboard, 30000);
 </script>
 
