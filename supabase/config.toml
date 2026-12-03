@@ -1,0 +1,3 @@
+
+[functions.nbd-verify-entry]
+verify_jwt = false
