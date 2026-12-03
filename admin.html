@@ -1,0 +1,326 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d">
+<title>NBD Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#14141b;--line:#292933;--muted:#9a9aa8;--red:#f04452}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 90% 0,#281016 0,transparent 35%),var(--bg);color:#f5f5f7;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:22px 14px 55px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;gap:12px}
+.brand{font-weight:900;letter-spacing:2px;font-size:20px}
+.brand span{color:var(--red)}
+.muted,.sub{color:var(--muted);font-size:13px}
+.panel,.entry{background:#14141b;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:13px}
+h1{font-size:25px;margin:0 0 4px}
+input{width:100%;padding:13px;background:#0c0c12;border:1px solid #363641;color:white;border-radius:10px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:750;cursor:pointer}
+.primary{background:var(--red);color:white}
+.approve{background:#123d30;color:#72e3b4}
+.reject{background:#451b22;color:#ff9aa2}
+.quiet,.filters button{background:#25252e;color:#eee}
+.hidden{display:none!important}
+.error{color:#ff8992;margin-top:10px}
+.row{display:flex;gap:9px;align-items:center}
+.row>*{flex:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}
+.stat{background:#0e0e14;border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:23px}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}
+.filters button.active{background:#70232d}
+.entry-head{display:flex;justify-content:space-between;gap:10px}
+.pill{font-size:11px;text-transform:uppercase;padding:4px 8px;border-radius:30px;background:#332b1c;color:#f3c66c}
+.pill.approved{background:#123d30;color:#72e3b4}
+.pill.rejected{background:#451b22;color:#ff9aa2}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.field small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase}
+.field div{overflow-wrap:anywhere;font-size:13px}
+.actions{display:flex;gap:9px;margin-top:14px}
+.actions button{flex:1}
+.empty{text-align:center;padding:30px;color:var(--muted)}
+a{color:#ff858e}
+.note{font-size:12px;color:var(--muted)}
+@media(max-width:560px){
+.grid{grid-template-columns:1fr}
+.entry,.panel{padding:14px}
+.stats{gap:6px}
+.stat{padding:9px}
+.stat b{font-size:20px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header class="top">
+<div>
+<div class="brand">NBD <span>ADMIN</span></div>
+<div class="sub">Buy & Hold Contest · Private review panel</div>
+</div>
+<button id="logout" class="quiet hidden">Log out</button>
+</header>
+
+<section id="login" class="panel">
+<h1>Admin access</h1>
+<p class="muted">Enter your private admin password.</p>
+<input id="password" type="password" autocomplete="current-password" placeholder="Admin password">
+<p><button id="loginBtn" class="primary" style="width:100%">Sign in</button></p>
+<div id="loginMsg" class="error"></div>
+<p class="note">Keep this password private. Do not share it with participants.</p>
+</section>
+
+<section id="dashboard" class="hidden">
+<h1>Entry review</h1>
+<div class="muted">Check each purchase in the Robinhood Chain explorer before approving.</div>
+
+<div class="stats">
+<div class="stat">Pending<b id="pendingCount">—</b></div>
+<div class="stat">Approved<b id="approvedCount">—</b></div>
+<div class="stat">Rejected<b id="rejectedCount">—</b></div>
+</div>
+
+<div class="panel">
+<div class="row">
+<input id="search" placeholder="Search wallet, username or transaction">
+<button id="refresh" class="quiet" style="flex:0 0 auto">Refresh</button>
+</div>
+
+<div class="filters">
+<button data-filter="pending" class="active">Pending</button>
+<button data-filter="approved">Approved</button>
+<button data-filter="rejected">Rejected</button>
+<button data-filter="all">All</button>
+</div>
+
+<div class="note">
+Explorer:
+<a href="https://explorer.chain.robinhood.com/" target="_blank" rel="noopener">Open Robinhood Chain Explorer</a>
+</div>
+
+<div style="margin-top:14px;padding-top:13px;border-top:1px solid #292933">
+<label for="txChecker" class="note" style="display:block;margin-bottom:7px">
+TRANSACTION HASH CHECKER
+</label>
+<div class="row">
+<input id="txChecker" placeholder="Paste transaction hash (0x…)" autocomplete="off">
+<button id="checkTx" class="primary" style="flex:0 0 auto">Check hash</button>
+</div>
+<div class="note" style="margin-top:7px">
+Opens the transaction directly in Robinhood Chain Explorer.
+</div>
+</div>
+</div>
+
+<div id="entries">
+<div class="empty">Loading entries…</div>
+</div>
+<div id="dashMsg" class="muted"></div>
+</section>
+</main>
+
+<script>
+const FUNCTION_URL="https://gseachvpegtvnplsvfwo.supabase.co/functions/v1/nbd-admin";
+const PUBLISHABLE_KEY="sb_publishable_AfoEXQKM6c8PIEsRoHN4ww_RKnLHwzT";
+const STORE="nbd_admin_password";
+
+let entries=[];
+let filter="pending";
+let busy=false;
+
+const $=id=>document.getElementById(id);
+
+function esc(v){
+return String(v??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function pass(){
+return sessionStorage.getItem(STORE)||"";
+}
+
+async function api(action,payload={}){
+const r=await fetch(FUNCTION_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":PUBLISHABLE_KEY,
+"x-admin-password":pass()
+},
+body:JSON.stringify({action,...payload})
+});
+const d=await r.json().catch(()=>({error:"Unexpected server response"}));
+if(!r.ok)throw Error(d.error||"Request failed");
+return d;
+}
+
+function show(){
+$("login").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("logout").classList.remove("hidden");
+}
+
+function render(){
+$("pendingCount").textContent=entries.filter(x=>x.status==="pending").length;
+$("approvedCount").textContent=entries.filter(x=>x.status==="approved").length;
+$("rejectedCount").textContent=entries.filter(x=>x.status==="rejected").length;
+
+const q=$("search").value.trim().toLowerCase();
+
+const list=entries.filter(x=>
+(filter==="all"||x.status===filter)&&
+(!q||[x.wallet_address,x.username,x.tg_username,x.tx_hash]
+.some(v=>String(v||"").toLowerCase().includes(q)))
+);
+
+if(!list.length){
+$("entries").innerHTML='<div class="panel empty">No entries found.</div>';
+return;
+}
+
+$("entries").innerHTML=list.map(x=>{
+const s=x.status||"pending";
+const tx="https://explorer.chain.robinhood.com/tx/"+encodeURIComponent(x.tx_hash||"");
+
+return `<article class="entry">
+<div class="entry-head">
+<div>
+<strong>${esc(x.username||x.tg_username||"No username")}</strong>
+<div class="muted">${esc(x.submitted_at?new Date(x.submitted_at).toLocaleString():"—")}</div>
+</div>
+<span class="pill ${esc(s)}">${esc(s)}</span>
+</div>
+
+<div class="grid">
+<div class="field"><small>Wallet</small><div>${esc(x.wallet_address||"—")}</div></div>
+<div class="field"><small>Transaction hash</small><div>${esc(x.tx_hash||"—")}</div></div>
+<div class="field"><small>Recorded USD value</small><div>${x.usd_value==null?"Not recorded":"$"+esc(x.usd_value)}</div></div>
+<div class="field"><small>Username</small><div>${esc(x.username||x.tg_username||"—")}</div></div>
+</div>
+
+<a href="${tx}" target="_blank" rel="noopener">View transaction in explorer ↗</a>
+
+${x.verification_note?`<p class="note">Review note: ${esc(x.verification_note)}</p>`:""}
+
+${s==="pending"?`
+<div class="actions">
+<button class="approve" data-action="approve" data-id="${esc(x.id)}">Approve</button>
+<button class="reject" data-action="reject" data-id="${esc(x.id)}">Reject</button>
+</div>`:""}
+</article>`;
+}).join("");
+}
+
+async function load(){
+$("entries").innerHTML='<div class="panel empty">Loading entries…</div>';
+try{
+const d=await api("list");
+entries=d.entries||[];
+render();
+$("dashMsg").textContent="Updated "+new Date().toLocaleTimeString();
+}catch(e){
+$("entries").innerHTML='<div class="panel error">'+esc(e.message)+'</div>';
+}
+}
+
+$("loginBtn").onclick=async()=>{
+$("loginMsg").textContent="Checking password…";
+sessionStorage.setItem(STORE,$("password").value);
+try{
+await api("list");
+show();
+await load();
+}catch(e){
+sessionStorage.removeItem(STORE);
+$("loginMsg").textContent=e.message;
+}
+};
+
+$("password").onkeydown=e=>{
+if(e.key==="Enter")$("loginBtn").click();
+};
+
+$("logout").onclick=()=>{
+sessionStorage.removeItem(STORE);
+location.reload();
+};
+
+$("refresh").onclick=load;
+$("search").oninput=render;
+
+$("checkTx").onclick=()=>{
+const hash=$("txChecker").value.trim();
+if(!/^0x[a-fA-F0-9]{64}$/.test(hash)){
+alert("Enter a valid 0x transaction hash (66 characters).");
+return;
+}
+window.open(
+"https://explorer.chain.robinhood.com/tx/"+encodeURIComponent(hash),
+"_blank",
+"noopener"
+);
+};
+
+$("txChecker").addEventListener("keydown",e=>{
+if(e.key==="Enter")$("checkTx").click();
+});
+
+document.querySelectorAll("[data-filter]").forEach(b=>{
+b.onclick=()=>{
+filter=b.dataset.filter;
+document.querySelectorAll("[data-filter]").forEach(z=>
+z.classList.toggle("active",z===b)
+);
+render();
+};
+});
+
+$("entries").addEventListener("click",async e=>{
+const b=e.target.closest("button[data-action]");
+if(!b||busy)return;
+
+const item=entries.find(x=>x.id===b.dataset.id);
+if(!item)return;
+
+const action=b.dataset.action;
+let note;
+
+if(action==="approve"){
+if(!confirm("Have you checked the transaction, confirmed it is an NBD buy worth at least $10, and checked the contest rules?"))return;
+note="Manually reviewed and approved";
+}else{
+note=prompt("Reason for rejection:");
+if(note===null||!note.trim())return;
+}
+
+busy=true;
+b.disabled=true;
+b.textContent="Saving…";
+
+try{
+await api("review",{
+entry_id:item.id,
+status:action==="approve"?"approved":"rejected",
+note
+});
+await load();
+}catch(err){
+alert(err.message);
+b.disabled=false;
+b.textContent=action==="approve"?"Approve":"Reject";
+}finally{
+busy=false;
+}
+});
+
+if(pass()){
+show();
+load();
+}
+</script>
+</body>
+</html>
