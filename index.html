@@ -17,10 +17,8 @@
   --muted:#b99fa4;
   --white:#fff5f5;
 }
-
-* {box-sizing:border-box}
-
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
   background:
     radial-gradient(ellipse at 50% 0%,#68101e 0%,transparent 40%),
@@ -30,363 +28,139 @@ body {
   font-family:Arial,sans-serif;
   overflow-x:hidden;
 }
-
-.wrap {width:92%;max-width:1050px;margin:auto}
-
-header {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:22px 0;
+.wrap{width:92%;max-width:1050px;margin:auto}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:22px 0;
 }
-
-.logo {
-  font-size:23px;
-  font-weight:1000;
-  letter-spacing:3px;
+.logo{font-size:23px;font-weight:1000;letter-spacing:3px}
+.logo span{color:var(--red)}
+.status{
+  background:#300c14;color:#ff9aa3;
+  border:1px solid #85303c;border-radius:30px;
+  padding:8px 13px;font-size:11px;font-weight:bold;
 }
-
-.logo span {color:var(--red)}
-
-.status {
-  background:#300c14;
-  color:#ff9aa3;
-  border:1px solid #85303c;
-  border-radius:30px;
-  padding:8px 13px;
-  font-size:11px;
-  font-weight:bold;
-}
-
-.hero {
-  position:relative;
-  overflow:hidden;
-  text-align:center;
-  padding:40px 15px 35px;
-  border:1px solid #762330;
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  padding:40px 15px 35px;border:1px solid #762330;
   border-radius:25px;
   background:
     radial-gradient(ellipse at 50% 38%,#8d1025 0%,#3b0a15 35%,transparent 72%),
     linear-gradient(145deg,#270710,#0d070b 75%);
-  box-shadow:
-    0 20px 70px #000b,
-    0 0 35px #ed1c2e18,
-    inset 0 0 45px #ed1c2e13;
+  box-shadow:0 20px 70px #000b,0 0 35px #ed1c2e18,inset 0 0 45px #ed1c2e13;
 }
-
-.hero:before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:repeating-linear-gradient(
-    115deg,
-    transparent 0px,
-    transparent 45px,
-    #ff405006 46px,
-    transparent 47px
-  );
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(115deg,transparent 0,transparent 45px,#ff405006 46px,transparent 47px);
   pointer-events:none;
 }
-
-.hero:after {
-  content:"";
-  position:absolute;
-  width:350px;
-  height:350px;
-  border:1px solid #ff405020;
-  border-radius:50%;
-  top:70px;
-  left:50%;
-  transform:translateX(-50%);
+.hero:after{
+  content:"";position:absolute;width:350px;height:350px;
+  border:1px solid #ff405020;border-radius:50%;
+  top:70px;left:50%;transform:translateX(-50%);
   box-shadow:0 0 50px #ed1c2e15,inset 0 0 50px #ed1c2e10;
   pointer-events:none;
 }
-
-.hero-content {
-  position:relative;
-  z-index:2;
+.hero-content{position:relative;z-index:2}
+.eyebrow{color:#ff9aa3;font-size:11px;letter-spacing:5px;font-weight:bold}
+.art-stage{
+  position:relative;width:100%;max-width:390px;height:270px;
+  margin:5px auto 0;display:flex;justify-content:center;align-items:center;
 }
-
-.eyebrow {
-  color:#ff9aa3;
-  font-size:11px;
-  letter-spacing:5px;
-  font-weight:bold;
-}
-
-.art-stage {
-  position:relative;
-  width:100%;
-  max-width:390px;
-  height:270px;
-  margin:5px auto 0;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-}
-
-.art-glow {
-  position:absolute;
-  width:190px;
-  height:190px;
-  border-radius:50%;
-  background:#ed1c2e;
-  filter:blur(75px);
-  opacity:.48;
+.art-glow{
+  position:absolute;width:190px;height:190px;border-radius:50%;
+  background:#ed1c2e;filter:blur(75px);opacity:.48;
   animation:pulse 3s infinite alternate;
 }
-
-.mascot {
-  position:relative;
-  width:100%;
-  max-width:320px;
-  height:260px;
+.mascot{
+  position:relative;width:100%;max-width:320px;height:260px;
   filter:drop-shadow(0 0 18px #ff152c66);
   animation:float 4s ease-in-out infinite;
 }
-
-@keyframes float {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-9px)}
-}
-
-@keyframes pulse {
-  from {opacity:.28;transform:scale(.85)}
-  to {opacity:.6;transform:scale(1.15)}
-}
-
-@keyframes eyeGlow {
-  0%,100% {filter:drop-shadow(0 0 4px #ff263d)}
-  50% {filter:drop-shadow(0 0 13px #ff263d)}
-}
-
-@keyframes flicker {
-  0%,100% {opacity:.8}
-  50% {opacity:1}
-}
-
-.energy {
-  position:absolute;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-}
-
-.energy span {
-  position:absolute;
-  width:4px;
-  height:4px;
-  background:#ff6675;
-  border-radius:50%;
-  box-shadow:0 0 12px #ff4050;
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes pulse{from{opacity:.28;transform:scale(.85)}to{opacity:.6;transform:scale(1.15)}}
+@keyframes flicker{0%,100%{opacity:.8}50%{opacity:1}}
+.energy{position:absolute;width:100%;height:100%;pointer-events:none}
+.energy span{
+  position:absolute;width:4px;height:4px;background:#ff6675;
+  border-radius:50%;box-shadow:0 0 12px #ff4050;
   animation:flicker 2s infinite;
 }
-
 .energy span:nth-child(1){top:20%;left:15%}
 .energy span:nth-child(2){top:65%;left:8%;animation-delay:.5s}
 .energy span:nth-child(3){top:30%;right:12%;animation-delay:1s}
 .energy span:nth-child(4){bottom:15%;right:20%;animation-delay:.8s}
 .energy span:nth-child(5){top:12%;right:35%;animation-delay:.3s}
-
-h1 {
-  font-size:clamp(39px,9vw,76px);
-  line-height:.92;
-  letter-spacing:-3px;
-  margin:0;
-  font-weight:1000;
-  text-transform:uppercase;
-  text-shadow:0 5px 0 #550713,0 10px 25px #000;
+h1{
+  font-size:clamp(39px,9vw,76px);line-height:.92;
+  letter-spacing:-3px;margin:0;font-weight:1000;
+  text-transform:uppercase;text-shadow:0 5px 0 #550713,0 10px 25px #000;
 }
-
-h1 .silver {
-  background:linear-gradient(
-    180deg,#fff 0%,#ffbdc4 30%,#d6d0d2 50%,#fff 65%,#8e7d80 100%
-  );
-  color:transparent;
-  background-clip:text;
-  -webkit-background-clip:text;
+h1 .silver{
+  background:linear-gradient(180deg,#fff 0%,#ffbdc4 30%,#d6d0d2 50%,#fff 65%,#8e7d80 100%);
+  color:transparent;background-clip:text;-webkit-background-clip:text;
 }
-
-h1 .red {color:#ff4050}
-
-.tagline {
-  font-size:12px;
-  letter-spacing:4px;
-  font-weight:bold;
-  color:#ffc3ca;
-  margin-top:17px;
+h1 .red{color:#ff4050}
+.tagline{font-size:12px;letter-spacing:4px;font-weight:bold;color:#ffc3ca;margin-top:17px}
+.prize{
+  margin:28px auto 0;max-width:370px;padding:20px;border-radius:18px;
+  background:radial-gradient(circle at 50% 0%,#ed1c2e55,transparent 75%),linear-gradient(135deg,#651020,#21070e);
+  border:1px solid #f04454;box-shadow:0 0 35px #ed1c2e30,inset 0 0 25px #ff405010;
 }
-
-.prize {
-  margin:28px auto 0;
-  max-width:370px;
-  padding:20px;
-  border-radius:18px;
-  background:
-    radial-gradient(circle at 50% 0%,#ed1c2e55,transparent 75%),
-    linear-gradient(135deg,#651020,#21070e);
-  border:1px solid #f04454;
-  box-shadow:0 0 35px #ed1c2e30,inset 0 0 25px #ff405010;
-  position:relative;
+.prize small{display:block;letter-spacing:4px;color:#ffc1c7;font-weight:bold;font-size:11px}
+.prize strong{font-size:clamp(48px,10vw,65px);display:block;color:white;text-shadow:0 0 22px #ff405077;margin:5px 0}
+.prize-label{font-size:10px;color:#ff9aa3;letter-spacing:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 35px}
+.stat,.card{background:linear-gradient(145deg,#1d0e14,#11090d);border:1px solid var(--line);border-radius:17px;padding:18px}
+.stat{text-align:center}
+.stat strong{display:block;font-size:20px;color:#fff}
+.stat small{color:var(--muted);font-size:11px}
+section{margin:32px 0}
+.section-title{font-size:23px;margin-bottom:5px;letter-spacing:.5px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.card{overflow-x:auto;box-shadow:0 8px 25px #0004}
+table{width:100%;border-collapse:collapse;min-width:300px}
+th,td{padding:15px 8px;text-align:left;border-bottom:1px solid #3b2028;font-size:13px}
+th{font-size:10px;color:#d88c95;letter-spacing:2px}
+td:last-child,th:last-child{text-align:right}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#ed1c2e0b}
+.rank{color:#ff6474;font-weight:bold}
+.wallet{font-family:monospace;color:#e8cdd1}
+.empty{text-align:center;color:var(--muted);padding:25px 5px}
+.notice{
+  background:#260d14;border:1px solid #7a2733;color:#ffc0c6;
+  padding:16px;border-radius:13px;line-height:1.7;font-size:13px;
 }
-
-.prize small {
-  display:block;
-  letter-spacing:4px;
-  color:#ffc1c7;
-  font-weight:bold;
-  font-size:11px;
+.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rule{background:linear-gradient(145deg,#1d0e14,#11090d);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rule b{display:block;margin-bottom:7px;color:#ff6574;font-size:13px}
+.rule p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.entry-form{display:none;margin-top:16px}
+.entry-form input{
+  display:block;width:100%;padding:15px;margin:12px 0;
+  background:#0d070b;border:1px solid #63303a;
+  border-radius:10px;color:white;font-size:14px;outline:none;
 }
-
-.prize strong {
-  font-size:clamp(48px,10vw,65px);
-  display:block;
-  color:white;
-  text-shadow:0 0 22px #ff405077;
-  margin:5px 0;
+.entry-form input:focus{border-color:#ff4050}
+.entry-form button{
+  width:100%;padding:16px;background:linear-gradient(135deg,#ed1c2e,#a80d20);
+  border:1px solid #ff6574;border-radius:10px;color:white;
+  font-weight:bold;font-size:14px;cursor:pointer;
 }
-
-.prize-label {
-  font-size:10px;
-  color:#ff9aa3;
-  letter-spacing:3px;
+.entry-form button:disabled{opacity:.5;cursor:not-allowed}
+.form-message{margin-top:12px;font-size:13px;line-height:1.6;color:#ffc0c6;overflow-wrap:anywhere}
+footer{
+  text-align:center;border-top:1px solid var(--line);
+  padding:30px 0;color:#8f747a;font-size:11px;letter-spacing:2px;line-height:1.6;
 }
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:18px 0 35px;
-}
-
-.stat,.card {
-  background:linear-gradient(145deg,#1d0e14,#11090d);
-  border:1px solid var(--line);
-  border-radius:17px;
-  padding:18px;
-}
-
-.stat {text-align:center}
-
-.stat strong {
-  display:block;
-  font-size:20px;
-  color:#fff;
-}
-
-.stat small {
-  color:var(--muted);
-  font-size:11px;
-}
-
-section {margin:32px 0}
-
-.section-title {
-  font-size:23px;
-  margin-bottom:5px;
-  letter-spacing:.5px;
-}
-
-.sub {
-  color:var(--muted);
-  font-size:13px;
-  margin:0 0 16px;
-}
-
-.card {
-  overflow-x:auto;
-  box-shadow:0 8px 25px #0004;
-}
-
-table {
-  width:100%;
-  border-collapse:collapse;
-  min-width:300px;
-}
-
-th,td {
-  padding:15px 8px;
-  text-align:left;
-  border-bottom:1px solid #3b2028;
-  font-size:13px;
-}
-
-th {
-  font-size:10px;
-  color:#d88c95;
-  letter-spacing:2px;
-}
-
-td:last-child,th:last-child {text-align:right}
-tbody tr:last-child td {border-bottom:none}
-tbody tr:hover {background:#ed1c2e0b}
-
-.rank {color:#ff6474;font-weight:bold}
-.wallet {font-family:monospace;color:#e8cdd1}
-
-.empty {
-  text-align:center;
-  color:var(--muted);
-  padding:25px 5px;
-}
-
-.notice {
-  background:#260d14;
-  border:1px solid #7a2733;
-  color:#ffc0c6;
-  padding:16px;
-  border-radius:13px;
-  line-height:1.7;
-  font-size:13px;
-}
-
-.rules {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-}
-
-.rule {
-  background:linear-gradient(145deg,#1d0e14,#11090d);
-  border:1px solid var(--line);
-  border-radius:14px;
-  padding:18px;
-}
-
-.rule b {
-  display:block;
-  margin-bottom:7px;
-  color:#ff6574;
-  font-size:13px;
-}
-
-.rule p {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.6;
-  margin:0;
-}
-
-footer {
-  text-align:center;
-  border-top:1px solid var(--line);
-  padding:30px 0;
-  color:#8f747a;
-  font-size:11px;
-  letter-spacing:2px;
-  line-height:1.6;
-}
-
-@media(max-width:550px) {
-  .stats {gap:7px}
-  .stat {padding:13px 7px}
-  .stat strong {font-size:16px}
-  .stat small {font-size:9px}
-  .rules {grid-template-columns:1fr}
-  .hero {padding:32px 12px}
-  .tagline {font-size:10px;letter-spacing:2px}
-  .art-stage {height:235px}
-  .mascot {height:225px}
+@media(max-width:550px){
+  .stats{gap:7px}.stat{padding:13px 7px}
+  .stat strong{font-size:16px}.stat small{font-size:9px}
+  .rules{grid-template-columns:1fr}
+  .hero{padding:32px 12px}
+  .tagline{font-size:10px;letter-spacing:2px}
+  .art-stage{height:235px}.mascot{height:225px}
 }
 </style>
 </head>
@@ -396,184 +170,73 @@ footer {
 
 <header>
   <div class="logo"><span>NBD</span> ARENA</div>
-  <div class="status" id="status">PRE-LAUNCH</div>
+  <div class="status" id="status">CHECKING...</div>
 </header>
 
 <main>
-
 <div class="hero">
 <div class="hero-content">
-
   <div class="eyebrow">NAUGHTY BY DEFAULT PRESENTS</div>
 
-  <!-- ORIGINAL NBD MASCOT - BUILT INTO THE HTML -->
   <div class="art-stage">
-
     <div class="art-glow"></div>
-
     <div class="energy">
-      <span></span><span></span><span></span>
-      <span></span><span></span>
+      <span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <svg class="mascot" viewBox="0 0 320 260"
-         xmlns="http://www.w3.org/2000/svg"
-         role="img" aria-label="Original NBD red demon mascot">
-
+    <svg class="mascot" viewBox="0 0 320 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Original NBD red demon mascot">
       <defs>
         <linearGradient id="horns" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#ffb0b7"/>
           <stop offset="35%" stop-color="#ff4050"/>
           <stop offset="100%" stop-color="#710817"/>
         </linearGradient>
-
         <linearGradient id="skin" x1="0" y1="0" x2="0.3" y2="1">
           <stop offset="0%" stop-color="#b51b32"/>
           <stop offset="35%" stop-color="#621020"/>
           <stop offset="100%" stop-color="#10060b"/>
         </linearGradient>
-
         <linearGradient id="armor" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#ff6473"/>
           <stop offset="50%" stop-color="#8a1022"/>
           <stop offset="100%" stop-color="#26060d"/>
         </linearGradient>
-
         <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#ffffff"/>
           <stop offset="50%" stop-color="#b8a2a6"/>
           <stop offset="100%" stop-color="#554147"/>
         </linearGradient>
-
         <filter id="glow">
           <feGaussianBlur stdDeviation="5" result="blur"/>
-          <feMerge>
-            <feMergeNode in="blur"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
         </filter>
       </defs>
 
-      <!-- Back spikes -->
-      <path d="M91 114 L49 72 L82 127Z"
-            fill="#5c0b19" stroke="#e92b41" stroke-width="3"/>
-      <path d="M229 114 L271 72 L238 127Z"
-            fill="#5c0b19" stroke="#e92b41" stroke-width="3"/>
-
-      <!-- Left horn -->
-      <path d="M111 69 C75 67 53 39 42 8
-               C73 29 100 19 133 55Z"
-            fill="url(#horns)" stroke="#ff6978" stroke-width="4"/>
-
-      <!-- Right horn -->
-      <path d="M209 69 C245 67 267 39 278 8
-               C247 29 220 19 187 55Z"
-            fill="url(#horns)" stroke="#ff6978" stroke-width="4"/>
-
-      <!-- Head -->
-      <path d="M87 61 L110 39 L136 52
-               L160 38 L184 52 L210 39
-               L233 61 L245 126
-               L224 190 L191 224
-               L160 239 L129 224
-               L96 190 L75 126Z"
-            fill="url(#skin)"
-            stroke="#ed3146" stroke-width="5"/>
-
-      <!-- Forehead armor -->
-      <path d="M111 64 L160 48 L209 64
-               L190 91 L160 80 L130 91Z"
-            fill="url(#armor)" stroke="#ff5668" stroke-width="2"/>
-
-      <!-- Forehead mark -->
-      <path d="M160 61 L149 81 L160 93 L171 81Z"
-            fill="#ff4050"/>
-
-      <!-- Left brow -->
-      <path d="M91 99 L137 105 L123 119
-               L91 114Z"
-            fill="#16060b" stroke="#ff5364" stroke-width="3"/>
-
-      <!-- Right brow -->
-      <path d="M229 99 L183 105 L197 119
-               L229 114Z"
-            fill="#16060b" stroke="#ff5364" stroke-width="3"/>
-
-      <!-- Eyes -->
-      <path d="M103 116 L138 120 L126 137
-               L100 132Z"
-            fill="#ff273f" filter="url(#glow)"/>
-
-      <path d="M217 116 L182 120 L194 137
-               L220 132Z"
-            fill="#ff273f" filter="url(#glow)"/>
-
-      <!-- Eye pupils -->
+      <path d="M91 114 L49 72 L82 127Z" fill="#5c0b19" stroke="#e92b41" stroke-width="3"/>
+      <path d="M229 114 L271 72 L238 127Z" fill="#5c0b19" stroke="#e92b41" stroke-width="3"/>
+      <path d="M111 69 C75 67 53 39 42 8 C73 29 100 19 133 55Z" fill="url(#horns)" stroke="#ff6978" stroke-width="4"/>
+      <path d="M209 69 C245 67 267 39 278 8 C247 29 220 19 187 55Z" fill="url(#horns)" stroke="#ff6978" stroke-width="4"/>
+      <path d="M87 61 L110 39 L136 52 L160 38 L184 52 L210 39 L233 61 L245 126 L224 190 L191 224 L160 239 L129 224 L96 190 L75 126Z" fill="url(#skin)" stroke="#ed3146" stroke-width="5"/>
+      <path d="M111 64 L160 48 L209 64 L190 91 L160 80 L130 91Z" fill="url(#armor)" stroke="#ff5668" stroke-width="2"/>
+      <path d="M160 61 L149 81 L160 93 L171 81Z" fill="#ff4050"/>
+      <path d="M91 99 L137 105 L123 119 L91 114Z" fill="#16060b" stroke="#ff5364" stroke-width="3"/>
+      <path d="M229 99 L183 105 L197 119 L229 114Z" fill="#16060b" stroke="#ff5364" stroke-width="3"/>
+      <path d="M103 116 L138 120 L126 137 L100 132Z" fill="#ff273f" filter="url(#glow)"/>
+      <path d="M217 116 L182 120 L194 137 L220 132Z" fill="#ff273f" filter="url(#glow)"/>
       <path d="M119 119 L128 120 L123 134Z" fill="#fff"/>
       <path d="M201 119 L192 120 L197 134Z" fill="#fff"/>
-
-      <!-- Nose -->
-      <path d="M153 137 L167 137 L160 151Z"
-            fill="#24060c" stroke="#e52b40" stroke-width="2"/>
-
-      <!-- Cheek armor -->
-      <path d="M89 145 L123 152 L112 178
-               L91 168Z"
-            fill="url(#armor)" stroke="#f03b50" stroke-width="2"/>
-
-      <path d="M231 145 L197 152 L208 178
-               L229 168Z"
-            fill="url(#armor)" stroke="#f03b50" stroke-width="2"/>
-
-      <!-- Mouth -->
-      <path d="M120 174 Q160 195 200 174
-               L188 207 L160 218 L132 207Z"
-            fill="#090307" stroke="#ff4050" stroke-width="3"/>
-
-      <!-- Teeth -->
-      <path d="M130 177 L143 184 L143 196Z
-               M190 177 L177 184 L177 196Z
-               M150 185 L160 189 L170 185 L160 203Z"
-            fill="#fff0f0"/>
-
-      <!-- Neck armor -->
-      <path d="M116 208 L139 222 L160 233
-               L181 222 L204 208 L192 244
-               L160 255 L128 244Z"
-            fill="#280810" stroke="#a91b31" stroke-width="3"/>
-
-      <!-- Metallic NBD badge -->
-      <path d="M130 222 L160 229 L190 222
-               L184 242 L160 248 L136 242Z"
-            fill="url(#metal)" stroke="#ff5263" stroke-width="2"/>
-
-      <path d="M142 230 L142 241 L147 241
-               L147 235 L153 241 L158 241
-               L158 230 L153 230 L153 236
-               L147 230Z"
-            fill="#300914"/>
-
-      <path d="M162 230 L162 241 L175 241
-               L175 237 L167 237 L167 235
-               L174 235 L174 231 L167 231
-               L167 230Z"
-            fill="#300914"/>
-
-      <!-- Side details -->
-      <path d="M81 137 L67 151 L81 154"
-            fill="none" stroke="#ff6474" stroke-width="3"/>
-      <path d="M239 137 L253 151 L239 154"
-            fill="none" stroke="#ff6474" stroke-width="3"/>
-
-      <!-- Highlight -->
-      <path d="M111 72 L125 62"
-            stroke="#ff9ba5" stroke-width="3"
-            stroke-linecap="round" opacity=".8"/>
-
-      <path d="M209 72 L195 62"
-            stroke="#ff9ba5" stroke-width="3"
-            stroke-linecap="round" opacity=".8"/>
-
+      <path d="M153 137 L167 137 L160 151Z" fill="#24060c" stroke="#e52b40" stroke-width="2"/>
+      <path d="M89 145 L123 152 L112 178 L91 168Z" fill="url(#armor)" stroke="#f03b50" stroke-width="2"/>
+      <path d="M231 145 L197 152 L208 178 L229 168Z" fill="url(#armor)" stroke="#f03b50" stroke-width="2"/>
+      <path d="M120 174 Q160 195 200 174 L188 207 L160 218 L132 207Z" fill="#090307" stroke="#ff4050" stroke-width="3"/>
+      <path d="M130 177 L143 184 L143 196Z M190 177 L177 184 L177 196Z M150 185 L160 189 L170 185 L160 203Z" fill="#fff0f0"/>
+      <path d="M116 208 L139 222 L160 233 L181 222 L204 208 L192 244 L160 255 L128 244Z" fill="#280810" stroke="#a91b31" stroke-width="3"/>
+      <path d="M130 222 L160 229 L190 222 L184 242 L160 248 L136 242Z" fill="url(#metal)" stroke="#ff5263" stroke-width="2"/>
+      <path d="M142 230 L142 241 L147 241 L147 235 L153 241 L158 241 L158 230 L153 230 L153 236 L147 230Z" fill="#300914"/>
+      <path d="M162 230 L162 241 L175 241 L175 237 L167 237 L167 235 L174 235 L174 231 L167 231 L167 230Z" fill="#300914"/>
+      <path d="M81 137 L67 151 L81 154" fill="none" stroke="#ff6474" stroke-width="3"/>
+      <path d="M239 137 L253 151 L239 154" fill="none" stroke="#ff6474" stroke-width="3"/>
+      <path d="M111 72 L125 62 M209 72 L195 62" stroke="#ff9ba5" stroke-width="3" stroke-linecap="round" opacity=".8"/>
     </svg>
   </div>
 
@@ -590,42 +253,23 @@ footer {
     <strong id="prize">$600</strong>
     <div class="prize-label">ONE ARENA. ONE COMMUNITY.</div>
   </div>
-
 </div>
 </div>
 
 <div class="stats">
-  <div class="stat">
-    <strong>$10</strong>
-    <small>MINIMUM BUY</small>
-  </div>
-  <div class="stat">
-    <strong>ETH</strong>
-    <small>BUY CURRENCY</small>
-  </div>
-  <div class="stat">
-    <strong>RH CHAIN</strong>
-    <small>NETWORK</small>
-  </div>
+  <div class="stat"><strong>$10</strong><small>MINIMUM BUY</small></div>
+  <div class="stat"><strong>ETH</strong><small>BUY CURRENCY</small></div>
+  <div class="stat"><strong>RH CHAIN</strong><small>NETWORK</small></div>
 </div>
 
 <section>
   <h2 class="section-title">THE LEADERBOARD</h2>
   <p class="sub">The biggest verified NBD buyers.</p>
-
   <div class="card">
     <table>
-      <thead>
-        <tr>
-          <th>RANK</th>
-          <th>WALLET</th>
-          <th>BUY VOLUME</th>
-        </tr>
-      </thead>
+      <thead><tr><th>RANK</th><th>WALLET</th><th>BUY VOLUME</th></tr></thead>
       <tbody id="leaderboard">
-        <tr>
-          <td colspan="3" class="empty">Loading leaderboard...</td>
-        </tr>
+        <tr><td colspan="3" class="empty">Loading leaderboard...</td></tr>
       </tbody>
     </table>
     <p id="board-error" class="sub"></p>
@@ -634,44 +278,43 @@ footer {
 
 <section>
   <h2 class="section-title">ENTER THE ARENA</h2>
-  <p class="sub">Get ready to submit your qualifying purchase.</p>
+  <p class="sub">Submit your qualifying NBD purchase.</p>
 
   <div class="card">
-    <div class="notice" id="entry-notice">
-      NBD is preparing for launch. Participant submissions will open once the token is live and automatic transaction verification is activated.
-    </div>
+    <div class="notice" id="entry-notice">Checking contest status...</div>
+
+    <form class="entry-form" id="entry-form">
+      <input type="text" id="wallet" placeholder="Robinhood Chain Wallet Address" maxlength="42" pattern="0x[a-fA-F0-9]{40}" autocomplete="off" required>
+      <input type="text" id="txhash" placeholder="Purchase Transaction Hash" maxlength="66" pattern="0x[a-fA-F0-9]{64}" autocomplete="off" required>
+      <input type="text" id="username" placeholder="X or Telegram Username" maxlength="50" required>
+      <button type="submit" id="submit-button">SUBMIT ENTRY</button>
+      <div class="form-message" id="form-message" aria-live="polite"></div>
+    </form>
   </div>
 </section>
 
 <section>
   <h2 class="section-title">HOW TO QUALIFY</h2>
   <p class="sub">Four steps to enter the competition.</p>
-
   <div class="rules">
-
     <div class="rule">
       <b>01 — BUY NBD</b>
       <p>Purchase NBD using ETH on Robinhood Chain through Pons.</p>
     </div>
-
     <div class="rule">
       <b>02 — MINIMUM BUY</b>
       <p>Each qualifying purchase must meet the $10 minimum.</p>
     </div>
-
     <div class="rule">
       <b>03 — VERIFY</b>
-      <p>Submit your transaction hash, wallet address, X username and Telegram username. The blockchain verifier will check your purchase.</p>
+      <p>Submit your transaction hash, wallet address and username. The NBD team will review your purchase before approving your entry.</p>
     </div>
-
     <div class="rule">
       <b>04 — HOLD UNTIL GRADUATION</b>
       <p>You must hold your NBD until the token graduates from the bonding curve. Selling before graduation disqualifies the qualifying purchase.</p>
     </div>
-
   </div>
 </section>
-
 </main>
 
 <footer>
@@ -679,52 +322,62 @@ footer {
   <br><br>
   NAUGHTY BY DEFAULT
 </footer>
-
 </div>
 
 <script>
-const SUPABASE_URL =
-"https://gseachvpegtvnplsvfwo.supabase.co";
+"use strict";
 
-const SUPABASE_KEY =
-"sb_publishable_AfoEXQKM6c8PIEsRoHN4ww_RKnLHwzT";
+const SUPABASE_URL = "https://gseachvpegtvnplsvfwo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AfoEXQKM6c8PIEsRoHN4ww_RKnLHwzT";
 
 const headers = {
   "apikey": SUPABASE_KEY,
   "Authorization": "Bearer " + SUPABASE_KEY
 };
 
+let contestSettings = null;
+
 async function loadSettings() {
+  const notice = document.getElementById("entry-notice");
+  const form = document.getElementById("entry-form");
+
   try {
     const response = await fetch(
-      SUPABASE_URL +
-      "/rest/v1/nbd_contest_settings?select=*&id=eq.1",
+      SUPABASE_URL + "/rest/v1/nbd_contest_settings?select=*&id=eq.1",
       {headers}
     );
 
-    if (!response.ok) {
-      throw new Error("Settings unavailable");
-    }
+    if (!response.ok) throw new Error("Settings unavailable");
 
     const rows = await response.json();
+    if (!rows.length) throw new Error("Contest settings not found");
 
-    if (!rows.length) return;
-
-    const settings = rows[0];
+    contestSettings = rows[0];
 
     document.getElementById("prize").textContent =
-      "$" + Number(settings.prize_pool_usd || 600).toLocaleString();
+      "$" + Number(contestSettings.prize_pool_usd || 600).toLocaleString();
 
     document.getElementById("status").textContent =
-      settings.token_live ? "LIVE" : "PRE-LAUNCH";
+      contestSettings.token_live ? "LIVE" : "PRE-LAUNCH";
 
-    document.getElementById("entry-notice").textContent =
-      settings.token_live && settings.submissions_open
-      ? "The contest is marked as open, but submissions remain disabled until automatic blockchain verification is connected."
-      : "NBD is preparing for launch. Participant submissions will open once the token is live and automatic transaction verification is activated.";
+    const canSubmit =
+      contestSettings.token_live === true &&
+      contestSettings.submissions_open === true;
 
+    if (canSubmit) {
+      notice.textContent =
+        "Submissions are open. Entries remain pending until the NBD team verifies the purchase. You must hold until bonding curve graduation.";
+      form.style.display = "block";
+    } else {
+      notice.textContent =
+        "NBD entries are currently closed. Watch the official NBD channels for submission announcements.";
+      form.style.display = "none";
+    }
   } catch (error) {
     console.error("Settings error:", error);
+    contestSettings = null;
+    form.style.display = "none";
+    notice.textContent = "Unable to load contest status. Please try again later.";
   }
 }
 
@@ -734,14 +387,11 @@ async function loadLeaderboard() {
 
   try {
     const response = await fetch(
-      SUPABASE_URL +
-      "/rest/v1/nbd_public_leaderboard?select=wallet_address,total_usd,entries_count&order=total_usd.desc&limit=50",
+      SUPABASE_URL + "/rest/v1/nbd_public_leaderboard?select=wallet_address,total_usd,entries_count&order=total_usd.desc&limit=50",
       {headers}
     );
 
-    if (!response.ok) {
-      throw new Error("Leaderboard access unavailable");
-    }
+    if (!response.ok) throw new Error("Leaderboard unavailable");
 
     const rows = await response.json();
 
@@ -754,9 +404,8 @@ async function loadLeaderboard() {
 
     board.innerHTML = rows.map((entry, index) => {
       const wallet = entry.wallet_address || "";
-
       const shortWallet = wallet.length > 15
-        ? wallet.slice(0,7) + "..." + wallet.slice(-6)
+        ? wallet.slice(0, 7) + "..." + wallet.slice(-6)
         : wallet;
 
       return `
@@ -769,17 +418,90 @@ async function loadLeaderboard() {
     }).join("");
 
     errorText.textContent = "";
-
   } catch (error) {
     board.innerHTML =
       '<tr><td colspan="3" class="empty">Leaderboard connection pending.</td></tr>';
-
-    errorText.textContent =
-      "Check public access permissions for the leaderboard view.";
-
+    errorText.textContent = "Leaderboard connection unavailable.";
     console.error("Leaderboard error:", error);
   }
 }
+
+document.getElementById("entry-form").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("submit-button");
+  const message = document.getElementById("form-message");
+
+  if (
+    !contestSettings ||
+    contestSettings.token_live !== true ||
+    contestSettings.submissions_open !== true
+  ) {
+    message.textContent = "Submissions are currently closed.";
+    return;
+  }
+
+  const wallet = document.getElementById("wallet").value.trim();
+  const txHash = document.getElementById("txhash").value.trim();
+  const username = document.getElementById("username").value.trim();
+
+  if (!/^0x[a-fA-F0-9]{40}$/.test(wallet)) {
+    message.textContent = "Enter a valid wallet address.";
+    return;
+  }
+
+  if (!/^0x[a-fA-F0-9]{64}$/.test(txHash)) {
+    message.textContent = "Enter a valid transaction hash.";
+    return;
+  }
+
+  if (!username || username.length > 50) {
+    message.textContent = "Enter a valid username.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+  message.textContent = "";
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL + "/rest/v1/rpc/submit_nbd_entry",
+      {
+        method: "POST",
+        headers: {
+          ...headers,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_wallet_address: wallet,
+          p_tx_hash: txHash,
+          p_username: username
+        })
+      }
+    );
+
+    const result = await response.json().catch(() => null);
+
+    if (!response.ok) {
+      throw new Error(
+        result?.message ||
+        result?.details ||
+        "Submission failed. Please check your details."
+      );
+    }
+
+    message.textContent =
+      "Entry submitted successfully! Your entry is pending NBD team verification. Keep your NBD until bonding curve graduation.";
+
+    document.getElementById("entry-form").reset();
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "SUBMIT ENTRY";
+  }
+});
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, character => ({
@@ -794,8 +516,8 @@ function escapeHTML(value) {
 loadSettings();
 loadLeaderboard();
 
+setInterval(loadSettings, 30000);
 setInterval(loadLeaderboard, 30000);
 </script>
-
 </body>
 </html>
