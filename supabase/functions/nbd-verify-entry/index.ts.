@@ -1,10 +1,9 @@
-
+ 
 import { createClient } from "npm:@supabase/supabase-js@2";
 import {
   createPublicClient,
   decodeEventLog,
   http,
-  parseAbi,
   parseAbiItem,
   formatUnits,
   type Address,
@@ -21,98 +20,74 @@ const CHAIN_ID = 4663;
 const TOKEN =
   "0x161e021885512519572b62a596c5c8b02f6ca6b6" as Address;
 
-const FACTORY =
-  "0x7ed598bcef8bd9edd8c97a195c6d13f40801ec7e" as Address;
+const CURVE =
+  "0x134216dE473810945cD63d6c874e7a5c42E64ced" as Address;
 
-const EXPECTED_CURVE =
-  "0x134216dE473810945cD63d6c874e7a5c42E64ced".toLowerCase();
-
-const ETH_USD_FEED =
-  "0x78F3556b67E17Df817D51Ef5a990cDaF09E8d3A9" as Address;
-
-const ZERO_ADDRESS =
-  "0x0000000000000000000000000000000000000000";
+const MINIMUM_USD = 10;
 
 const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
 
-const chain = {
-  id: CHAIN_ID,
-  name: "Robinhood Chain",
-  nativeCurrency: {
-    name: "Ether",
-    symbol: "ETH",
-    decimals: 18,
-  },
-  rpcUrls: {
-    default: { http: [RPC_URL] },
-  },
-} as const;
-
 const client = createPublicClient({
-  chain,
+  chain: {
+    id: CHAIN_ID,
+    name: "Robinhood Chain",
+    nativeCurrency: {
+      name: "Ether",
+      symbol: "ETH",
+      decimals: 18,
+    },
+    rpcUrls: {
+      default: { http: [RPC_URL] },
+    },
+  },
   transport: http(RPC_URL),
 });
 
-const factoryAbi = parseAbi([
-  "struct LaunchedToken { address token; address curve; address deployer; address creatorFeeRecipient; address pairToken; uint256 graduationThreshold; uint24 poolFee; int24 tickSpacing; uint16 creatorTaxBps; bool buybackEnabled; uint8 phase; uint256 sweptQuote; uint256 sweptTokens; uint256 sweptAt; bool exists; }",
-  "function getLaunchedToken(address token) view returns (LaunchedToken)",
-]);
-
 const curveBuyEvent = parseAbiItem(
-  "event CurveBuy(address indexed buyer, address indexed recipient, uint256 quoteIn, uint256 tokensOut, uint256 fee, uint256 tax)",
+  "event CurveBuy(address indexed buyer,address indexed recipient,uint256 quoteIn,uint256 tokensOut,uint256 fee,uint256 tax)"
 );
 
-const priceFeedAbi = parseAbi([
-  "function decimals() view returns (uint8)",
-  "function latestRoundData() view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)",
-]);
-
-const corsHeaders = {
+const headers = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
-    "authorization, x-client-info, apikey, content-type, x-verifier-secret",
+    "authorization, apikey, content-type, x-client-info, x-verifier-secret",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Content-Type": "application/json",
 };
 
-function response(data: unknown, status = 200) {
+function reply(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      ...corsHeaders,
-      "Content-Type": "application/json",
-    },
+    headers,
   });
 }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", { headers });
   }
 
   if (req.method !== "POST") {
-    return response({ error: "POST required" }, 405);
+    return reply({ error: "POST required" }, 405);
   }
 
   try {
     if (!SUPABASE_URL || !SERVICE_KEY || !VERIFY_SECRET) {
-      return response({ error: "Server configuration missing" }, 500);
+      return reply({ error: "Server configuration missing" }, 500);
     }
 
-    const suppliedSecret = req.headers.get("x-verifier-secret");
-
-    if (suppliedSecret !== VERIFY_SECRET) {
-      return response({ error: "Unauthorized" }, 401);
+    if (
+      req.headers.get("x-verifier-secret") !== VERIFY_SECRET
+    ) {
+      return reply({ error: "Unauthorized" }, 401);
     }
 
     const body = await req.json();
 
-    // Supports both direct requests and Supabase database webhooks.
-    const entryId =
-      body.entry_id ??
-      body.record?.id;
+    const entryId = body.entry_id ?? body.record?.id;
 
     if (!entryId) {
-      return response({ error: "Entry ID required" }, 400);
+      return reply({ error: "Entry ID required" }, 400);
     }
 
     const { data: entry, error: entryError } = await supabase
@@ -122,11 +97,11 @@ Deno.serve(async (req) => {
       .single();
 
     if (entryError || !entry) {
-      return response({ error: "Entry not found" }, 404);
+      return reply({ error: "Entry not found" }, 404);
     }
 
     if (entry.status !== "pending") {
-      return response({
+      return reply({
         message: "Entry is not pending",
         status: entry.status,
       });
@@ -135,18 +110,18 @@ Deno.serve(async (req) => {
     const wallet = String(entry.wallet_address).toLowerCase();
     const txHash = String(entry.tx_hash) as Hex;
 
-    if (!/^0x[a-fA-F0-9]{40}$/.test(wallet)) {
-      return response({ error: "Invalid wallet address" }, 400);
+    if (!/^0x[a-f0-9]{40}$/i.test(wallet)) {
+      return reply({ error: "Invalid wallet address" }, 400);
     }
 
-    if (!/^0x[a-fA-F0-9]{64}$/.test(txHash)) {
-      return response({ error: "Invalid transaction hash" }, 400);
+    if (!/^0x[a-f0-9]{64}$/i.test(txHash)) {
+      return reply({ error: "Invalid transaction hash" }, 400);
     }
 
-    const networkId = await client.getChainId();
+    const network = await client.getChainId();
 
-    if (networkId !== CHAIN_ID) {
-      throw new Error("Wrong network");
+    if (network !== CHAIN_ID) {
+      throw new Error("Incorrect blockchain network");
     }
 
     const receipt = await client.getTransactionReceipt({
@@ -154,42 +129,17 @@ Deno.serve(async (req) => {
     });
 
     if (receipt.status !== "success") {
-      throw new Error("Transaction failed");
+      throw new Error("Purchase transaction failed");
     }
 
-    const block = await client.getBlock({
-      blockNumber: receipt.blockNumber,
-    });
-
-    // Resolve the real curve from the Pons factory.
-    const launch = await client.readContract({
-      address: FACTORY,
-      abi: factoryAbi,
-      functionName: "getLaunchedToken",
-      args: [TOKEN],
-    });
-
-    if (!launch.exists) {
-      throw new Error("NBD launch record not found");
-    }
-
-    const curve = launch.curve.toLowerCase();
-
-    if (curve !== EXPECTED_CURVE) {
-      throw new Error("NBD curve address mismatch");
-    }
-
-    if (launch.pairToken.toLowerCase() !== ZERO_ADDRESS) {
-      throw new Error("NBD is not configured with native ETH");
-    }
-
-    // Find the actual CurveBuy event in the submitted transaction.
-    let totalQuote = 0n;
+    let totalEth = 0n;
     let totalTokens = 0n;
-    let matchingBuys = 0;
+    let matchingEvents = 0;
 
     for (const log of receipt.logs) {
-      if (log.address.toLowerCase() !== curve) continue;
+      if (log.address.toLowerCase() !== CURVE.toLowerCase()) {
+        continue;
+      }
 
       try {
         const decoded = decodeEventLog({
@@ -209,65 +159,32 @@ Deno.serve(async (req) => {
           continue;
         }
 
-        totalQuote += args.quoteIn;
+        totalEth += args.quoteIn;
         totalTokens += args.tokensOut;
-        matchingBuys++;
+        matchingEvents++;
       } catch {
         continue;
       }
     }
 
-    if (matchingBuys === 0 || totalQuote === 0n) {
+    if (matchingEvents === 0 || totalEth <= 0n) {
       throw new Error(
-        "No matching NBD curve purchase found for this wallet",
+        "No qualifying NBD purchase found for this wallet"
       );
     }
 
-    // Read ETH/USD at the transaction's historical block.
-    const [priceDecimals, priceData] = await Promise.all([
-      client.readContract({
-        address: ETH_USD_FEED,
-        abi: priceFeedAbi,
-        functionName: "decimals",
-        blockNumber: receipt.blockNumber,
-      }),
-      client.readContract({
-        address: ETH_USD_FEED,
-        abi: priceFeedAbi,
-        functionName: "latestRoundData",
-        blockNumber: receipt.blockNumber,
-      }),
-    ]);
+    const block = await client.getBlock({
+      blockNumber: receipt.blockNumber,
+    });
 
-    const answer = priceData[1];
-    const updatedAt = priceData[3];
+    const ethSpent = Number(formatUnits(totalEth, 18));
+    const tokensReceived = Number(
+      formatUnits(totalTokens, 18)
+    );
 
-    if (answer <= 0n) {
-      throw new Error("Invalid historical ETH/USD price");
-    }
-
-    if (updatedAt > block.timestamp) {
-      throw new Error("Invalid price timestamp");
-    }
-
-    // Reject stale prices rather than guessing a purchase value.
-    if (block.timestamp - updatedAt > 172800n) {
-      throw new Error("Historical ETH/USD price is too old");
-    }
-
-    const ethSpent = Number(formatUnits(totalQuote, 18));
-    const ethPrice = Number(formatUnits(answer, priceDecimals));
-    const usdValue = ethSpent * ethPrice;
-
-    const qualified = usdValue >= 10;
-
-    const note = qualified
-      ? `Buy verified: ${ethSpent.toFixed(6)} ETH (~$${usdValue.toFixed(2)}). Holding verification is still pending until graduation.`
-      : `Buy verified but below the $10 minimum: approximately $${usdValue.toFixed(2)}.`;
-
-    const verificationStatus = qualified
-      ? "buy_verified"
-      : "below_minimum";
+    const note =
+      "NBD CurveBuy event verified. ETH purchase recorded. " +
+      "USD minimum check and holding requirement are pending.";
 
     const logRecord = {
       entry_id: entry.id,
@@ -275,55 +192,57 @@ Deno.serve(async (req) => {
       chain_id: CHAIN_ID,
       buyer_wallet: wallet,
       token_address: TOKEN,
-      curve_address: curve,
+      curve_address: CURVE,
       eth_spent: ethSpent,
-      token_received: Number(formatUnits(totalTokens, 18)),
+      token_received: tokensReceived,
       block_number: Number(receipt.blockNumber),
       block_timestamp: new Date(
-        Number(block.timestamp) * 1000,
+        Number(block.timestamp) * 1000
       ).toISOString(),
-      status: verificationStatus,
+      status: "buy_verified_amount_pending",
       verification_note: note,
       checked_at: new Date().toISOString(),
     };
 
     const { error: logError } = await supabase
       .from("nbd_verification_logs")
-      .upsert(logRecord, { onConflict: "tx_hash" });
+      .upsert(logRecord, {
+        onConflict: "tx_hash",
+      });
 
     if (logError) throw logError;
 
     const { error: updateError } = await supabase
       .from("nbd_entries")
       .update({
-        usd_value: usdValue.toFixed(6),
-        buy_amount_eth: ethSpent.toFixed(18),
+        buy_amount_eth: ethSpent,
         verification_note: note,
       })
       .eq("id", entry.id);
 
     if (updateError) throw updateError;
 
-    // IMPORTANT:
-    // Do not approve the entry here.
-    // The holding requirement must be monitored separately
-    // until the official NBD graduation event.
-
-    return response({
+    return reply({
       success: true,
       entry_id: entry.id,
-      purchase_verified: true,
-      qualified_by_amount: qualified,
+      token: TOKEN,
+      curve: CURVE,
+      buyer: wallet,
       eth_spent: ethSpent,
-      usd_value: Number(usdValue.toFixed(2)),
-      status: verificationStatus,
+      tokens_received: tokensReceived,
+      matching_buy_events: matchingEvents,
+      minimum_usd: MINIMUM_USD,
+      purchase_event_verified: true,
+      usd_minimum_check: "pending",
       holding_check: "pending",
+      entry_status: "pending",
       note,
     });
-  } catch (error) {
-    console.error("NBD verification error:", error);
 
-    return response({
+  } catch (error) {
+    console.error("NBD verifier:", error);
+
+    return reply({
       success: false,
       error: error instanceof Error
         ? error.message
