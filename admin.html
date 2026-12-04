@@ -44,6 +44,9 @@ button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:75
 .empty{text-align:center;padding:30px;color:var(--muted)}
 a{color:#ff858e}
 .note{font-size:12px;color:var(--muted)}
+.verify-result{margin-top:10px;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:13px;overflow-wrap:anywhere}
+.verify-result.good{border-color:#246b50;color:#8be0b9}
+.verify-result.bad{border-color:#71303a;color:#ff9aa2}
 @media(max-width:560px){.grid{grid-template-columns:1fr}.entry,.panel{padding:14px}.stats{gap:6px}.stat{padding:9px}.stat b{font-size:20px}}
 </style>
 </head>
@@ -95,11 +98,13 @@ Explorer: <a href="https://solscan.io/" target="_blank" rel="noopener">Open Sols
 
 <div style="margin-top:14px;padding-top:13px;border-top:1px solid #292933">
 <label for="txChecker" class="note" style="display:block;margin-bottom:7px">SOLANA TRANSACTION CHECKER</label>
+<input id="verifyWallet" placeholder="Buyer Solana wallet address" autocomplete="off" style="margin-bottom:9px">
 <div class="row">
 <input id="txChecker" placeholder="Paste Solana transaction signature" autocomplete="off">
-<button id="checkTx" class="primary" style="flex:0 0 auto">Check</button>
+<button id="checkTx" class="primary" style="flex:0 0 auto">Verify</button>
 </div>
-<div class="note" style="margin-top:7px">Opens the transaction in Solscan.</div>
+<div class="note" style="margin-top:7px">Checks the transaction on Solana mainnet. Successful checks remain pending admin approval.</div>
+<div id="verifyResult" class="verify-result hidden" aria-live="polite"></div>
 </div>
 </div>
 
@@ -110,6 +115,7 @@ Explorer: <a href="https://solscan.io/" target="_blank" rel="noopener">Open Sols
 
 <script>
 const FUNCTION_URL="https://crcjqloicrucpygrzszb.supabase.co/functions/v1/nbd-admin";
+const VERIFY_URL="https://crcjqloicrucpygrzszb.supabase.co/functions/v1/nbd-verify";
 const PUBLISHABLE_KEY="sb_publishable_WNft9hmjV-lPw3fs20bv7Q_4ahrmAg3";
 const STORE="nbd_admin_password";
 let entries=[];
@@ -226,15 +232,55 @@ $("logout").onclick=()=>{sessionStorage.removeItem(STORE);location.reload();};
 $("refresh").onclick=load;
 $("search").oninput=render;
 
-$("checkTx").onclick=()=>{
+async function verifyTransaction(){
 const sig=$("txChecker").value.trim();
+const wallet=$("verifyWallet").value.trim();
+const box=$("verifyResult");
 if(!/^[1-9A-HJ-NP-Za-km-z]{80,100}$/.test(sig)){
-alert("Enter a valid Solana transaction signature.");
+box.className="verify-result bad";
+box.textContent="Enter a valid Solana transaction signature.";
 return;
 }
-window.open("https://solscan.io/tx/"+encodeURIComponent(sig),"_blank","noopener");
-};
-$("txChecker").addEventListener("keydown",e=>{if(e.key==="Enter")$("checkTx").click();});
+if(!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(wallet)){
+box.className="verify-result bad";
+box.textContent="Enter the buyer's Solana wallet address.";
+return;
+}
+const button=$("checkTx");
+button.disabled=true;
+button.textContent="Checking…";
+box.className="verify-result";
+box.textContent="Checking transaction on Solana mainnet…";
+try{
+const response=await fetch(VERIFY_URL,{
+method:"POST",
+headers:{
+"Content-Type":"application/json",
+"apikey":PUBLISHABLE_KEY,
+"x-admin-password":pass()
+},
+body:JSON.stringify({signature:sig,wallet})
+});
+const data=await response.json().catch(()=>({error:"Unexpected server response"}));
+if(!response.ok)throw Error(data.error||"Transaction verification failed.");
+box.className="verify-result good";
+box.innerHTML="<strong>Transaction verified.</strong><br>"+
+"USDC spent: $"+esc(data.usdcSpent)+"<br>"+
+"NBD received: "+esc(data.nbdReceived)+"<br>"+
+"Status: "+esc(data.status)+"<br>"+
+"<span class='note'>This does not approve the entry. Admin approval is still required.</span>";
+await load();
+}catch(error){
+box.className="verify-result bad";
+box.textContent=error.message;
+}finally{
+button.disabled=false;
+button.textContent="Verify";
+}
+}
+$("checkTx").onclick=verifyTransaction;
+$("txChecker").addEventListener("keydown",e=>{if(e.key==="Enter")verifyTransaction();});
+$("verifyWallet").addEventListener("keydown",e=>{if(e.key==="Enter")verifyTransaction();});
 
 document.querySelectorAll("[data-filter]").forEach(b=>{
 b.onclick=()=>{
