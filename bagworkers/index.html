@@ -124,6 +124,12 @@ textarea { min-height:85px; }
 .wallet-controls select { width:auto;max-width:165px;margin:0; }
 .wallet-help { margin-top:10px; }
 .wallet-help a { color:#ff9cac; }
+.referral-url {
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  color:#ffb5c1;
+  margin:10px 0;
+}
 @media(max-width:650px) {
   .stats { grid-template-columns:1fr 1fr; }
   .tracks,.taskgrid,.formgrid { grid-template-columns:1fr; }
@@ -257,11 +263,77 @@ textarea { min-height:85px; }
         Registered as <b id="pname"></b> · <span id="ptrack"></span>
         <br>
         Your referral code: <b id="refcode"></b>
-        <button class="btn alt" id="copyref">COPY</button>
+        <button class="btn alt" id="copyref">COPY CODE</button>
         <br>
         Approved points: <b id="mypts">0</b>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="referral-dashboard">
+  <h2>Your referral dashboard</h2>
+  <p>Bring people into NBD Bagworkers. Earn more when your referrals contribute.</p>
+
+  <div class="panel">
+    <div class="notice">
+      <b>Your personal invite link</b>
+      <div class="referral-url" id="referral-link">
+        Register to generate your invite link.
+      </div>
+      <button class="btn alt" id="copylink">COPY INVITE LINK</button>
+      <p class="muted" style="margin-bottom:0">
+        Anyone who registers through this link will be connected to your referral code.
+      </p>
+    </div>
+
+    <div class="stats" style="margin-top:14px">
+      <div class="stat">
+        <small>TOTAL REFERRALS</small>
+        <strong id="ref-count">0</strong>
+      </div>
+      <div class="stat">
+        <small>REFERRAL POINTS</small>
+        <strong id="ref-points">0</strong>
+      </div>
+      <div class="stat">
+        <small>ACTIVE REFERRALS</small>
+        <strong id="ref-active">0</strong>
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>Referral reward structure</b><br>
+      5 points when your referral registers successfully.<br>
+      +10 points when they complete their first approved task.<br>
+      +15 points when they reach three approved tasks.<br>
+      <b>Maximum: 30 points per genuine referral.</b>
+      <p class="muted" style="margin-bottom:0">
+        These are platform points, not cash or NBD tokens. Referrals must be
+        genuine participants and complete approved work to unlock milestone rewards.
+      </p>
+    </div>
+
+    <h3 style="margin-top:22px">Referral activity</h3>
+    <div style="overflow-x:auto">
+      <table class="board">
+        <thead>
+          <tr>
+            <th>REFERRAL</th>
+            <th>PROGRESS</th>
+            <th>POINTS</th>
+          </tr>
+        </thead>
+        <tbody id="ref-list">
+          <tr>
+            <td colspan="3" class="empty">
+              Connect and register to view your referrals.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="msg" id="ref-msg"></p>
   </div>
 </section>
 
@@ -298,7 +370,7 @@ textarea { min-height:85px; }
     <textarea id="prooftext"
       placeholder="What did you create or do? What was the reach or result?"></textarea>
 
-    <button class="btn" id="submit">SIGN & SUBMIT PROOF</button>
+    <button class="btn" id="submit">SUBMIT PROOF</button>
     <p class="msg" id="submitmsg"></p>
   </div>
 </section>
@@ -346,13 +418,14 @@ textarea { min-height:85px; }
 const API =
   "https://crcjqloicrucpygrzszb.supabase.co/functions/v1/nbd-bagworkers";
 
+/* This is the same public client key used by the current Bagworkers page. */
 const KEY =
   "sb_publishable_WNft9hmjV-lPw3fs20bv7Q_4ahrmAg3";
 
 const HEADERS = {
-  "Content-Type": "application/json",
-  "apikey": KEY,
-  "Authorization": "Bearer " + KEY
+  "Content-Type":"application/json",
+  "apikey":KEY,
+  "Authorization":"Bearer " + KEY
 };
 
 const $ = id => document.getElementById(id);
@@ -367,6 +440,9 @@ let board = [];
 let filter = "all";
 let walletOptions = [];
 
+const SESSION_KEY = "nbd_bw_session_token";
+const PARTICIPANT_KEY = "nbd_bw_participant";
+
 function walletAddress() {
   if (standardAccount) return standardAccount.address;
   if (provider?.publicKey) return provider.publicKey.toString();
@@ -378,7 +454,7 @@ function shortAddress(address) {
 }
 
 async function call(body) {
-  const response = await fetch(API, {
+  const response = await fetch(API,{
     method:"POST",
     headers:HEADERS,
     body:JSON.stringify(body)
@@ -428,13 +504,6 @@ function bytesToBase58(bytes) {
   return output;
 }
 
-/*
-  Legacy Solana provider discovery.
-
-  Jupiter Wallet and MetaMask Solana may also appear through
-  Wallet Standard below. These optional provider checks only accept
-  objects that expose both connect() and signMessage().
-*/
 function legacyWallets() {
   const found = [];
 
@@ -460,8 +529,6 @@ function legacyWallets() {
   add("Solflare",window.solflare?.solana);
   add("Backpack",window.backpack?.solana);
   add("OKX Wallet",window.okxwallet?.solana);
-
-  // Optional Solana provider interfaces from other wallet apps.
   add("Jupiter Wallet",window.jupiter?.solana);
   add("Jupiter Wallet",window.jup?.solana);
   add("MetaMask (Solana)",window.metamask?.solana);
@@ -478,13 +545,6 @@ function legacyWallets() {
   return found;
 }
 
-/*
-  Wallet Standard discovery.
-
-  This is the general integration path for wallets that register
-  Solana accounts and support solana:signMessage. Compatible
-  Jupiter and MetaMask Solana versions may be discovered this way.
-*/
 function addStandardWallet(wallet) {
   if (!wallet || !wallet.features) return;
 
@@ -511,7 +571,8 @@ function renderWalletOptions() {
   select.innerHTML = "";
 
   if (!walletOptions.length) {
-    select.innerHTML = '<option value="">No compatible wallet detected</option>';
+    select.innerHTML =
+      '<option value="">No compatible wallet detected</option>';
     return;
   }
 
@@ -633,9 +694,16 @@ async function connect() {
 
     if (participant && participant.wallet_address !== address) {
       participant = null;
-      localStorage.removeItem("nbd_bw_participant");
+      localStorage.removeItem(PARTICIPANT_KEY);
+      localStorage.removeItem(SESSION_KEY);
       $("profile").classList.add("hidden");
       $("reg").classList.remove("hidden");
+      $("ref-msg").textContent =
+        "This wallet is different from your saved Bagworker account.";
+    }
+
+    if (participant && participant.wallet_address === address) {
+      await loadReferrals();
     }
 
   } catch (error) {
@@ -701,6 +769,78 @@ function esc(value) {
   }[char]));
 }
 
+function incomingReferralCode() {
+  const code = new URLSearchParams(window.location.search).get("ref");
+  return code ? code.trim().toUpperCase().slice(0,30) : "";
+}
+
+function renderReferralLink() {
+  if (!participant?.referral_code) {
+    $("referral-link").textContent =
+      "Register to generate your personal invite link.";
+    return;
+  }
+
+  const url = new URL(window.location.href);
+  url.search = "";
+  url.hash = "";
+  url.searchParams.set("ref",participant.referral_code);
+
+  $("referral-link").textContent = url.toString();
+}
+
+async function loadReferrals() {
+  const token = localStorage.getItem(SESSION_KEY) || "";
+
+  if (!participant || !token) {
+    $("ref-msg").textContent =
+      "Connect and sign in to view your private referral dashboard.";
+    return;
+  }
+
+  try {
+    const data = await call({
+      action:"referrals",
+      session_token:token
+    });
+
+    $("ref-count").textContent =
+      Number(data.total_referrals || 0);
+
+    $("ref-points").textContent =
+      Number(data.referral_points || 0).toLocaleString();
+
+    $("ref-active").textContent =
+      (data.referrals || []).filter(r =>
+        r.stage === "first_task" || r.stage === "three_tasks"
+      ).length;
+
+    $("ref-list").innerHTML =
+      (data.referrals || []).map(r => {
+        const stage =
+          r.stage === "three_tasks"
+            ? "3 approved tasks"
+            : r.stage === "first_task"
+            ? "First task approved"
+            : "Registered";
+
+        return `
+          <tr>
+            <td><b>${esc(r.username)}</b></td>
+            <td>${stage}</td>
+            <td>${Number(r.points_awarded || 0)}</td>
+          </tr>
+        `;
+      }).join("") ||
+      '<tr><td colspan="3" class="empty">No referrals yet. Share your invite link to get started.</td></tr>';
+
+    $("ref-msg").textContent = "Referral activity updated.";
+
+  } catch (error) {
+    $("ref-msg").textContent = error.message;
+  }
+}
+
 async function register() {
   try {
     if (!walletAddress()) {
@@ -744,16 +884,23 @@ Timestamp: ${timestamp}`;
 
     participant = data.participant;
 
+    if (data.session_token) {
+      localStorage.setItem(SESSION_KEY,data.session_token);
+    }
+
     localStorage.setItem(
-      "nbd_bw_participant",
+      PARTICIPANT_KEY,
       JSON.stringify(participant)
     );
 
     showProfile();
 
-    $("regmsg").textContent = "Registration successful.";
+    $("regmsg").textContent = data.already_registered
+      ? "Welcome back. Your Bagworker session has been restored."
+      : "Registration successful.";
 
     await refresh();
+    await loadReferrals();
 
   } catch (error) {
     $("regmsg").textContent = error.message;
@@ -778,6 +925,8 @@ function showProfile() {
 
   $("refcode").textContent =
     participant.referral_code || "Not assigned";
+
+  renderReferralLink();
 }
 
 function drawTasks() {
@@ -875,7 +1024,7 @@ async function refresh() {
 async function submitTask() {
   try {
     if (!walletAddress() || !participant) {
-      throw new Error("Connect and register first.");
+      throw new Error("Connect your registered wallet first.");
     }
 
     const task_id = $("taskid").value;
@@ -886,10 +1035,30 @@ async function submitTask() {
       throw new Error("Choose a mission and describe your work.");
     }
 
-    const wallet = walletAddress();
-    const timestamp = Date.now();
+    if (!proof_url) {
+      throw new Error("Add a public proof link for your work.");
+    }
 
-    const message =
+    $("submit").disabled = true;
+    $("submit").textContent = "SUBMITTING...";
+
+    const token = localStorage.getItem(SESSION_KEY) || "";
+
+    if (token) {
+      await call({
+        action:"submit",
+        participant_id:participant.id,
+        task_id,
+        wallet:walletAddress(),
+        proof_url,
+        proof_text,
+        session_token:token
+      });
+    } else {
+      const wallet = walletAddress();
+      const timestamp = Date.now();
+
+      const message =
 `NBD BAGWORKERS TASK
 Participant: ${participant.id}
 Task: ${task_id}
@@ -897,22 +1066,22 @@ Wallet: ${wallet}
 Proof: ${proof_url}
 Timestamp: ${timestamp}`;
 
-    $("submit").disabled = true;
-    $("submit").textContent = "SIGNING...";
+      $("submit").textContent = "SIGNING...";
 
-    const signature = await signMessage(message);
+      const signature = await signMessage(message);
 
-    await call({
-      action:"submit",
-      participant_id:participant.id,
-      task_id,
-      wallet,
-      proof_url,
-      proof_text,
-      timestamp,
-      message,
-      signature
-    });
+      await call({
+        action:"submit",
+        participant_id:participant.id,
+        task_id,
+        wallet,
+        proof_url,
+        proof_text,
+        timestamp,
+        message,
+        signature
+      });
+    }
 
     $("submitmsg").textContent =
       "Submitted for review. Points appear after approval.";
@@ -924,10 +1093,11 @@ Timestamp: ${timestamp}`;
     $("submitmsg").textContent = error.message;
   } finally {
     $("submit").disabled = false;
-    $("submit").textContent = "SIGN & SUBMIT PROOF";
+    $("submit").textContent = "SUBMIT PROOF";
   }
 }
 
+/* Main buttons */
 $("connect").addEventListener("click",connect);
 $("register").addEventListener("click",register);
 $("submit").addEventListener("click",submitTask);
@@ -936,6 +1106,7 @@ $("joinbutton").addEventListener("click",() => {
   $("join").scrollIntoView({behavior:"smooth"});
 });
 
+/* Copy personal referral code */
 $("copyref").addEventListener("click",async () => {
   const code = $("refcode").textContent;
 
@@ -947,6 +1118,31 @@ $("copyref").addEventListener("click",async () => {
   }
 });
 
+/* Copy personal referral link */
+$("copylink").addEventListener("click",async () => {
+  const link = $("referral-link").textContent.trim();
+
+  if (!participant?.referral_code) {
+    $("ref-msg").textContent =
+      "Register first to generate your personal invite link.";
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(link);
+    $("copylink").textContent = "LINK COPIED";
+
+    setTimeout(() => {
+      $("copylink").textContent = "COPY INVITE LINK";
+    },2000);
+
+  } catch {
+    $("ref-msg").textContent =
+      "Copy failed. Select and copy the invite link manually.";
+  }
+});
+
+/* Select a mission */
 $("tasks").addEventListener("click",event => {
   const button = event.target.closest(".select-task");
   if (!button) return;
@@ -959,6 +1155,7 @@ $("tasks").addEventListener("click",event => {
   });
 });
 
+/* Task filters */
 document.querySelectorAll(".tab").forEach(button => {
   button.addEventListener("click",() => {
     document.querySelectorAll(".tab").forEach(tab =>
@@ -971,19 +1168,28 @@ document.querySelectorAll(".tab").forEach(button => {
   });
 });
 
-/* Restore the saved participant profile on this device. */
+/* Restore saved participant profile and session. */
 try {
   participant = JSON.parse(
-    localStorage.getItem("nbd_bw_participant") || "null"
+    localStorage.getItem(PARTICIPANT_KEY) || "null"
   );
 
-  if (participant) showProfile();
+  if (participant) {
+    showProfile();
+  }
 
 } catch {
   participant = null;
 }
 
-/* Recheck wallets when the user returns to the page. */
+/* Capture referral code from an invite URL. */
+const incomingCode = incomingReferralCode();
+
+if (incomingCode && !$("referral").value) {
+  $("referral").value = incomingCode;
+}
+
+/* Refresh wallet discovery when returning to the page. */
 window.addEventListener("focus",() => {
   discoverWallets();
 });
@@ -992,10 +1198,18 @@ document.addEventListener("visibilitychange",() => {
   if (!document.hidden) discoverWallets();
 });
 
+/* Initial page load */
 await discoverWallets();
 await refresh();
 
+if (participant) {
+  await loadReferrals();
+}
+
 setInterval(refresh,45000);
+setInterval(() => {
+  if (participant) loadReferrals();
+},60000);
 </script>
 
 </body>
