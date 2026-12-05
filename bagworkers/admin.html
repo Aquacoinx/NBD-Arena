@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090609">
+<title>NBD Bagworkers Admin</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#090609;color:#f5eeee;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#160b0e;border-bottom:1px solid #54202a}
+main{max-width:1100px;margin:auto;padding:18px}
+h1{margin:0;color:#ff4355;font-size:23px}
+.sub{color:#a99a9d;font-size:13px;margin-top:7px}
+.panel{background:#140e10;border:1px solid #382027;border-radius:13px;padding:16px;margin:15px 0}
+input,textarea,button{font:inherit;border-radius:8px;padding:12px}
+input,textarea{width:100%;background:#090609;color:white;border:1px solid #493039;margin:7px 0}
+button{border:0;background:#ed344b;color:white;font-weight:bold;cursor:pointer}
+button.secondary{background:#34252a}
+button.reject{background:#6d2631}
+button:disabled{opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:#1b1115;border:1px solid #382027;border-radius:10px;padding:14px}
+.stat strong{display:block;font-size:25px;color:#ff5264;margin-top:7px}
+.stat span{font-size:12px;color:#b9a8ad}
+.item{border-top:1px solid #382027;padding:15px 0}
+.item:first-child{border-top:0}
+.meta{font-size:12px;color:#b9a8ad;line-height:1.8;overflow-wrap:anywhere}
+.proof{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;color:#eee}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.actions input{max-width:110px}
+a{color:#ff6878}
+#app{display:none}
+#message{font-size:13px;color:#ff8793;margin-top:10px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}main{padding:12px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>NBD BAGWORKERS</h1>
+  <div class="sub">ADMIN CONTROL PANEL · REVIEW · APPROVE · MANAGE</div>
+</header>
+
+<main>
+  <section class="panel" id="login">
+    <h3>Admin access</h3>
+    <p class="sub">Enter your private admin password.</p>
+    <input id="password" type="password" placeholder="Admin password" autocomplete="current-password">
+    <button onclick="login()">LOGIN</button>
+    <div id="message"></div>
+  </section>
+
+  <section id="app">
+    <div class="actions">
+      <button onclick="loadData()">REFRESH DATA</button>
+      <button class="secondary" onclick="logout()">LOG OUT</button>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>MEMBERS</span><strong id="members">0</strong></div>
+      <div class="stat"><span>PENDING REVIEWS</span><strong id="pending">0</strong></div>
+      <div class="stat"><span>REFERRALS</span><strong id="referrals">0</strong></div>
+      <div class="stat"><span>POINTS AWARDED</span><strong id="points">0</strong></div>
+    </div>
+
+    <section class="panel">
+      <h3>Submission reviews</h3>
+      <div class="sub">Review the proof before approving points.</div>
+      <div id="submissions">Loading...</div>
+    </section>
+  </section>
+</main>
+
+<script>
+const API = "https://crcjqloicrucpygrzszb.supabase.co/functions/v1/nbd-bagworkers";
+let adminPassword = "";
+
+function message(text){
+  document.getElementById("message").textContent = text;
+}
+
+async function api(action, extra = {}){
+  const response = await fetch(API,{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json",
+      "x-admin-password":adminPassword
+    },
+    body:JSON.stringify({action,...extra})
+  });
+
+  const data = await response.json();
+  if(!response.ok) throw new Error(data.error || "Request failed");
+  return data;
+}
+
+async function login(){
+  adminPassword = document.getElementById("password").value.trim();
+  if(!adminPassword){message("Enter your password.");return;}
+
+  try{
+    await loadData();
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").style.display="block";
+  }catch(error){
+    adminPassword="";
+    message(error.message);
+  }
+}
+
+function logout(){
+  adminPassword="";
+  document.getElementById("app").style.display="none";
+  document.getElementById("login").style.display="block";
+  document.getElementById("password").value="";
+  message("Logged out.");
+}
+
+async function loadData(){
+  const data = await api("admin_list");
+  const overview = data.overview || {};
+
+  document.getElementById("members").textContent=overview.members || 0;
+  document.getElementById("pending").textContent=overview.pending || 0;
+  document.getElementById("referrals").textContent=overview.referrals || 0;
+  document.getElementById("points").textContent=overview.points || 0;
+
+  renderSubmissions(data.submissions || []);
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function renderSubmissions(rows){
+  const container=document.getElementById("submissions");
+  if(!rows.length){
+    container.innerHTML="<p class='sub'>No submissions found.</p>";
+    return;
+  }
+
+  container.innerHTML=rows.map(row=>{
+    const participant=Array.isArray(row.participant)?row.participant[0]:row.participant;
+    const task=Array.isArray(row.task)?row.task[0]:row.task;
+    const min=Number(task?.points_min ?? 0);
+    const max=Number(task?.points_max ?? 0);
+    const status=String(row.status || "pending").toLowerCase();
+
+    return `
+    <article class="item">
+      <strong>${escapeHTML(participant?.username || "Unknown participant")}</strong>
+      <div class="meta">
+        Wallet: ${escapeHTML(participant?.wallet_address || "Unavailable")}<br>
+        Track: ${escapeHTML(participant?.track || "Unknown")}<br>
+        Task: ${escapeHTML(task?.title || "Task")}<br>
+        Submitted: ${escapeHTML(row.submitted_at || "")}<br>
+        Status: ${escapeHTML(status)}
+      </div>
+
+      <div class="proof">${escapeHTML(row.proof_text || "No written proof supplied.")}</div>
+
+      ${row.proof_url ? `<p><a href="${escapeHTML(row.proof_url)}" target="_blank" rel="noopener">OPEN SUBMITTED PROOF</a></p>` : ""}
+
+      ${status==="pending" ? `
+        <div class="actions">
+          <input type="number" id="points-${escapeHTML(row.id)}"
+            min="${min}" max="${max}" value="${min}"
+            placeholder="Points">
+          <button onclick="review('${escapeHTML(row.id)}','approved',${min},${max})">APPROVE</button>
+          <button class="reject" onclick="review('${escapeHTML(row.id)}','rejected',${min},${max})">REJECT</button>
+        </div>
+        <input id="note-${escapeHTML(row.id)}" placeholder="Required reviewer note">
+        <div class="meta">Allowed reward: ${min}–${max} points</div>
+      ` : `
+        <div class="meta">Points awarded: ${Number(row.awarded_points || 0)}</div>
+      `}
+    </article>`;
+  }).join("");
+}
+
+async function review(id,status,min,max){
+  const note=document.getElementById("note-"+id)?.value.trim();
+  const pointsInput=document.getElementById("points-"+id);
+  const points=Number(pointsInput?.value || 0);
+
+  if(!note){
+    alert("Enter a reviewer note before submitting.");
+    return;
+  }
+
+  if(status==="approved" && (!Number.isInteger(points)||points<min||points>max)){
+    alert(`Enter a whole number between ${min} and ${max}.`);
+    return;
+  }
+
+  if(!confirm(`Confirm ${status} for this submission?`))return;
+
+  try{
+    await api("admin_review",{
+      submission_id:id,
+      status,
+      points:status==="approved"?points:0,
+      note
+    });
+    alert("Submission "+status+".");
+    await loadData();
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+document.getElementById("password").addEventListener("keydown",event=>{
+  if(event.key==="Enter")login();
+});
+</script>
+</body>
+</html>
