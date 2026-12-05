@@ -1,42 +1,975 @@
+ 
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090709"><title>NBD Bagworkers</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090709">
+<title>NBD Bagworkers</title>
+
 <style>
-:root{--bg:#090709;--panel:#181019;--line:#482633;--red:#ef2947;--muted:#bda3ac;--white:#fff5f7}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#5d1020,transparent 42%),var(--bg);color:var(--white);font:15px Arial,sans-serif}.wrap{max-width:1050px;width:92%;margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}.brand{font-size:20px;font-weight:900;letter-spacing:3px}.brand b{color:#ff536c}.pill,.tag{border:1px solid #793044;background:#2c111c;color:#ffb3c0;border-radius:30px;padding:7px 11px;font-size:10px;font-weight:bold}.hero,.panel,.stat,.track,.task{border:1px solid var(--line);background:linear-gradient(145deg,#21121b,#110c12);border-radius:16px}.hero{text-align:center;padding:42px 18px;background:radial-gradient(ellipse at 50% 0,#711329,transparent 65%),#160d14}.hero small{letter-spacing:4px;color:#ff9cac}.hero h1{font-size:clamp(38px,9vw,72px);line-height:.95;margin:17px 0;letter-spacing:-3px}.hero h1 span{color:#ff4964}.hero p{max-width:650px;margin:auto;color:#e1c8d0;line-height:1.6}.mint{margin:20px auto 0;max-width:650px;background:#0c080c;padding:12px;border:1px solid #59313c;border-radius:10px;font:12px monospace;overflow-wrap:anywhere}.btn{border:0;border-radius:9px;background:linear-gradient(135deg,#f02b49,#a80d2a);color:white;font-weight:bold;padding:12px 16px;cursor:pointer}.btn.alt{background:#271620;border:1px solid #633142}.btn:disabled{opacity:.5}.stats,.tracks,.taskgrid{display:grid;gap:12px;margin:16px 0}.stats{grid-template-columns:repeat(3,1fr)}.tracks{grid-template-columns:1fr 1fr}.taskgrid{grid-template-columns:1fr 1fr}.stat,.panel,.track,.task{padding:16px}.stat small,.muted{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:23px;margin-top:5px}.section{margin:30px 0}.section h2{font-size:21px;margin:0 0 5px}.section>p{color:var(--muted);font-size:13px;margin:0 0 13px}.track h3,.task h3{margin:8px 0}.track p,.task p{font-size:13px;line-height:1.55;color:var(--muted)}.track .tag{border:0;padding:0;background:none}.tabs{display:flex;gap:8px;margin-bottom:12px;overflow:auto}.tab{background:#1a1118;border:1px solid var(--line);border-radius:8px;color:white;padding:9px 12px}.tab.active{background:#4a1424}.taskgrid{margin-top:0}.task{background:#130e14}.taskfoot{display:flex;justify-content:space-between;align-items:center;gap:8px}.pts{font-size:12px;color:#ff9aaa;font-weight:bold}input,select,textarea{width:100%;padding:12px;background:#0c090d;border:1px solid #59313d;border-radius:8px;color:white;margin:5px 0 12px}textarea{min-height:85px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.board{width:100%;border-collapse:collapse}.board th,.board td{text-align:left;padding:12px 7px;border-bottom:1px solid #392530;font-size:12px}.board th{font-size:10px;color:#d99aa7;letter-spacing:1px}.board td:last-child,.board th:last-child{text-align:right}.wallet{font-family:monospace;color:#e9cbd3}.notice{background:#29141e;border:1px solid #713346;padding:13px;border-radius:10px;color:#edcbd3;font-size:12px;line-height:1.6}.hidden{display:none}.msg{font-size:12px;color:#ffb5c1;overflow-wrap:anywhere}.empty{text-align:center;color:var(--muted);padding:22px}.footer{text-align:center;border-top:1px solid var(--line);padding:25px;color:#8d737c;font-size:10px;letter-spacing:2px;margin-top:30px}@media(max-width:650px){.stats{grid-template-columns:1fr 1fr}.tracks,.taskgrid,.formgrid{grid-template-columns:1fr}.hero{padding:32px 15px}.board th,.board td{font-size:10px;padding:9px 4px}}
-</style></head>
-<body><div class="wrap">
-<header><div class="brand"><b>NBD</b> BAGWORKERS</div><div><span class="pill" id="status">CONNECTING</span> <button class="btn alt" id="connect">CONNECT WALLET</button></div></header>
+:root{
+--bg:#090709;--panel:#181019;--line:#482633;
+--red:#ef2947;--muted:#bda3ac;--white:#fff5f7
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:radial-gradient(ellipse at 50% 0,#5d1020,transparent 42%),var(--bg);
+color:var(--white);font:15px Arial,sans-serif
+}
+.wrap{max-width:1050px;width:92%;margin:auto}
+header{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;padding:22px 0;flex-wrap:wrap
+}
+.brand{font-size:20px;font-weight:900;letter-spacing:3px}
+.brand b{color:#ff536c}
+.pill,.tag{
+border:1px solid #793044;background:#2c111c;color:#ffb3c0;
+border-radius:30px;padding:7px 11px;font-size:10px;font-weight:bold
+}
+.hero,.panel,.stat,.track,.task{
+border:1px solid var(--line);
+background:linear-gradient(145deg,#21121b,#110c12);
+border-radius:16px
+}
+.hero{
+text-align:center;padding:42px 18px;
+background:radial-gradient(ellipse at 50% 0,#711329,transparent 65%),#160d14
+}
+.hero small{letter-spacing:4px;color:#ff9cac}
+.hero h1{
+font-size:clamp(38px,9vw,72px);line-height:.95;
+margin:17px 0;letter-spacing:-3px
+}
+.hero h1 span{color:#ff4964}
+.hero p{max-width:650px;margin:auto;color:#e1c8d0;line-height:1.6}
+.mint{
+margin:20px auto 0;max-width:650px;background:#0c080c;
+padding:12px;border:1px solid #59313c;border-radius:10px;
+font:12px monospace;overflow-wrap:anywhere
+}
+.btn{
+border:0;border-radius:9px;
+background:linear-gradient(135deg,#f02b49,#a80d2a);
+color:white;font-weight:bold;padding:12px 16px;cursor:pointer
+}
+.btn.alt{background:#271620;border:1px solid #633142}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats,.tracks,.taskgrid{display:grid;gap:12px;margin:16px 0}
+.stats{grid-template-columns:repeat(3,1fr)}
+.tracks{grid-template-columns:1fr 1fr}
+.taskgrid{grid-template-columns:1fr 1fr}
+.stat,.panel,.track,.task{padding:16px}
+.stat small,.muted{font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:23px;margin-top:5px}
+.section{margin:30px 0}
+.section h2{font-size:21px;margin:0 0 5px}
+.section>p{color:var(--muted);font-size:13px;margin:0 0 13px}
+.track h3,.task h3{margin:8px 0}
+.track p,.task p{
+font-size:13px;line-height:1.55;color:var(--muted)
+}
+.track .tag{border:0;padding:0;background:none}
+.tabs{display:flex;gap:8px;margin-bottom:12px;overflow:auto}
+.tab{
+background:#1a1118;border:1px solid var(--line);
+border-radius:8px;color:white;padding:9px 12px
+}
+.tab.active{background:#4a1424}
+.taskgrid{margin-top:0}
+.task{background:#130e14}
+.taskfoot{
+display:flex;justify-content:space-between;
+align-items:center;gap:8px
+}
+.pts{font-size:12px;color:#ff9aaa;font-weight:bold}
+input,select,textarea{
+width:100%;padding:12px;background:#0c090d;
+border:1px solid #59313d;border-radius:8px;
+color:white;margin:5px 0 12px
+}
+textarea{min-height:85px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.board{width:100%;border-collapse:collapse}
+.board th,.board td{
+text-align:left;padding:12px 7px;
+border-bottom:1px solid #392530;font-size:12px
+}
+.board th{font-size:10px;color:#d99aa7;letter-spacing:1px}
+.board td:last-child,.board th:last-child{text-align:right}
+.wallet{font-family:monospace;color:#e9cbd3}
+.notice{
+background:#29141e;border:1px solid #713346;
+padding:13px;border-radius:10px;color:#edcbd3;
+font-size:12px;line-height:1.6
+}
+.hidden{display:none}
+.msg{font-size:12px;color:#ffb5c1;overflow-wrap:anywhere}
+.empty{text-align:center;color:var(--muted);padding:22px}
+.footer{
+text-align:center;border-top:1px solid var(--line);
+padding:25px;color:#8d737c;font-size:10px;
+letter-spacing:2px;margin-top:30px
+}
+.wallet-controls{display:flex;gap:7px;align-items:center}
+.wallet-controls select{width:auto;max-width:135px;margin:0}
+@media(max-width:650px){
+.stats{grid-template-columns:1fr 1fr}
+.tracks,.taskgrid,.formgrid{grid-template-columns:1fr}
+.hero{padding:32px 15px}
+.board th,.board td{font-size:10px;padding:9px 4px}
+.wallet-controls{width:100%}
+.wallet-controls select{flex:1}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand"><b>NBD</b> BAGWORKERS</div>
+  <div class="wallet-controls">
+    <span class="pill" id="status">CONNECTING</span>
+    <select id="walletchoice" aria-label="Choose wallet">
+      <option value="">Detecting wallets...</option>
+    </select>
+    <button class="btn alt" id="connect">CONNECT</button>
+  </div>
+</header>
+
 <main>
-<div class="hero"><small>NAUGHTY BY DEFAULT PRESENTS</small><h1>HOLD. <span>BUILD.</span><br>PROMOTE.</h1><p>Two ways to contribute. Hold NBD and build your bag, or work without holding. Earn points for quality contributions. The more value you bring, the greater your share of the task reward pool.</p><div class="mint">SOLANA TOKEN MINT<br>Cc6a9KAdt4Q4c8bj2NPXBKVPaJ55RUrNAqgrGKqSjupx</div><p style="margin-top:17px"><button class="btn" onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">JOIN BAGWORKERS</button></p></div>
-<div class="stats"><div class="stat"><small>REGISTERED BAGWORKERS</small><strong id="members">—</strong></div><div class="stat"><small>APPROVED POINTS</small><strong id="points">—</strong></div><div class="stat"><small>TASK REWARD POOL</small><strong id="pool">$0</strong></div></div>
-<section class="section"><h2>Choose your track</h2><p>Both tracks earn task points. Holding NBD is optional.</p><div class="tracks"><div class="track"><span class="tag">TRACK A · HOLDER</span><h3>Hold the coin and grow</h3><p>Earn task points and qualify for your proportional share of the dollar-denominated task reward pool. Eligible holders also receive 50% additional NBD tokens on their verified eligible holdings at bonding-curve graduation, subject to the published snapshot and holding rules.</p></div><div class="track"><span class="tag">TRACK B · OPEN</span><h3>Bagwork without holding</h3><p>No token purchase or holding requirement. Create memes, videos, raids, spaces and useful content. Earn points for approved contributions and share in the task reward pool.</p></div></div></section>
-<section class="section" id="join"><h2>Bagworker registration</h2><p>Connect a Solana wallet. Signing verifies wallet ownership; it does not send a transaction.</p><div class="panel"><div id="walletmsg" class="notice">Connect Phantom or another compatible Solana wallet to begin.</div><div id="reg" class="hidden"><div class="formgrid"><div><label class="muted">Social username</label><input id="username" placeholder="@yourusername" maxlength="50"></div><div><label class="muted">Participation track</label><select id="track"><option value="holder">Holder + Bagworker</option><option value="non_holder">Non-holder Bagworker</option></select></div></div><label class="muted">Referral code (optional)</label><input id="referral" placeholder="Recruiter's code"><button class="btn" id="register">SIGN & REGISTER</button><p class="msg" id="regmsg"></p></div><div id="profile" class="hidden"><div class="notice">Registered as <b id="pname"></b> · <span id="ptrack"></span><br>Your referral code: <b id="refcode"></b> <button class="btn alt" onclick="navigator.clipboard.writeText(document.getElementById('refcode').textContent)">COPY</button><br>Approved points: <b id="mypts">0</b></div></div></div></section>
-<section class="section"><h2>Tasks and missions</h2><p>Submit public proof. Reviewers award points within the listed range based on quality, originality, reach and impact.</p><div class="tabs"><button class="tab active" data-filter="all">ALL</button><button class="tab" data-filter="daily">DAILY</button><button class="tab" data-filter="weekly">WEEKLY</button></div><div class="taskgrid" id="tasks"><div class="empty">Loading tasks…</div></div></section>
-<section class="section"><h2>Submit completed work</h2><div class="panel"><label class="muted">Mission</label><select id="taskid"><option value="">Connect and register first</option></select><label class="muted">Public proof URL</label><input id="proofurl" placeholder="Link to X post, video, Space, article, etc."><label class="muted">Describe your contribution</label><textarea id="prooftext" placeholder="What did you create or do? What was the reach or result?"></textarea><button class="btn" id="submit">SIGN & SUBMIT PROOF</button><p class="msg" id="submitmsg"></p></div></section>
-<section class="section"><h2>Bagworkers leaderboard</h2><p>Ranked by approved points. Refreshed automatically.</p><div class="panel" style="overflow-x:auto"><table class="board"><thead><tr><th>RANK</th><th>BAGWORKER</th><th>TRACK</th><th>TASKS</th><th>POINTS</th></tr></thead><tbody id="board"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div></section>
-<div class="notice"><b>Reward policy:</b> Points are not cash and do not guarantee a fixed value. At graduation, the published task reward pool is divided proportionally among eligible approved points. The separate 50% holding bonus is paid in NBD tokens to eligible holders based on verified balances and the published snapshot/holding rules. Reward pool, snapshot date, minimum holding period and payout rules must be announced before graduation.</div>
-</main><div class="footer">NBD BAGWORKERS · SOLANA · NAUGHTY BY DEFAULT</div></div>
-<script>
-const API="https://crcjqloicrucpygrzszb.supabase.co/functions/v1/nbd-bagworkers";
-const KEY="sb_publishable_WNft9hmjV-lPw3fs20bv7Q_4ahrmAg3";
-const H={"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+KEY};
-let provider=null,participant=null,tasks=[],board=[],filter="all";
-const $=x=>document.getElementById(x);
-async function call(body){const r=await fetch(API,{method:"POST",headers:H,body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||"Request failed");return d}
-function b58(a){const abc="123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";let d=[0];for(const x of a){let c=x;for(let i=0;i<d.length;i++){c+=d[i]*256;d[i]=c%58;c=Math.floor(c/58)}while(c){d.push(c%58);c=Math.floor(c/58)}}let s="";for(let i=0;i<a.length&&a[i]===0;i++)s+="1";for(let i=d.length-1;i>=0;i--)s+=abc[d[i]];return s}
-async function sign(msg){const r=await provider.signMessage(new TextEncoder().encode(msg),"utf8");return b58(r.signature||r)}
-function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function connect(){try{provider=window.phantom?.solana||window.solana;if(!provider)throw Error("Open this page in Phantom or another Solana wallet browser.");await provider.connect();$("connect").textContent=provider.publicKey.toString().slice(0,5)+"…";$("walletmsg").textContent="Connected: "+provider.publicKey.toString();$("reg").classList.remove("hidden")}catch(e){$("walletmsg").textContent=e.message}}
-async function register(){try{if(!provider)await connect();if(!provider)return;let username=$("username").value.trim(),track=$("track").value,timestamp=Date.now(),wallet=provider.publicKey.toString();if(!username)throw Error("Enter your social username.");let message=`NBD BAGWORKERS SIGN-IN\nAction: register\nWallet: ${wallet}\nUsername: ${username}\nTrack: ${track}\nTimestamp: ${timestamp}`;let signature=await sign(message);let d=await call({action:"register",wallet,username,track,referral_code:$("referral").value.trim(),timestamp,message,signature});participant=d.participant;localStorage.setItem("nbd_bw_participant",JSON.stringify(participant));showProfile();$("regmsg").textContent="Registration successful."}catch(e){$("regmsg").textContent=e.message}}
-function showProfile(){if(!participant)return;$("reg").classList.add("hidden");$("profile").classList.remove("hidden");$("pname").textContent=participant.username;$("ptrack").textContent=participant.track==="holder"?"Holder + Bagworker":"Non-holder Bagworker";$("refcode").textContent=participant.referral_code}
-function drawTasks(){let arr=tasks.filter(t=>filter==="all"||t.cadence===filter);$("tasks").innerHTML=arr.map(t=>`<article class="task"><h3>${esc(t.title)}</h3><p>${esc(t.description)}</p><div class="taskfoot"><span class="pts">${t.points_min}–${t.points_max} POINTS</span><button class="btn alt" onclick="pick('${t.id}')">SELECT</button></div><p>${t.cadence.toUpperCase()} · limit ${t.daily_limit}</p></article>`).join("")||'<div class="empty">No tasks listed.</div>';$("taskid").innerHTML='<option value="">Select a task</option>'+tasks.map(t=>`<option value="${t.id}">${esc(t.title)}</option>`).join("")}
-function pick(id){$("taskid").value=id;$("proofurl").scrollIntoView({behavior:"smooth",block:"center"})}
-function drawBoard(){ $("board").innerHTML=board.map((p,i)=>`<tr><td>#${i+1}</td><td><b>${esc(p.username)}</b><br><span class="wallet">${p.wallet_address.slice(0,5)}…${p.wallet_address.slice(-5)}</span></td><td>${p.track==="holder"?"HOLDER":"OPEN"}</td><td>${p.approved_tasks}</td><td><b>${Number(p.total_points).toLocaleString()}</b></td></tr>`).join("")||'<tr><td colspan="5" class="empty">No approved points yet.</td></tr>'}
-async function refresh(){try{let d=await call({action:"data"});tasks=d.tasks||[];board=d.leaderboard||[];$("status").textContent=d.config?.graduation_status==="graduated"?"GRADUATED":"BAGWORKING OPEN";$("members").textContent=board.length;$("points").textContent=board.reduce((a,p)=>a+Number(p.total_points),0).toLocaleString();$("pool").textContent="$"+Number(d.config?.task_reward_pool_usd||0).toLocaleString();drawTasks();drawBoard();if(participant){let mine=board.find(p=>p.id===participant.id);$("mypts").textContent=Number(mine?.total_points||0)}}catch(e){$("status").textContent="API OFFLINE";console.error(e)}}
-async function submit(){try{if(!provider||!participant)throw Error("Connect and register first.");let task_id=$("taskid").value,proof_url=$("proofurl").value.trim(),proof_text=$("prooftext").value.trim();if(!task_id||proof_text.length<5)throw Error("Choose a mission and describe your work.");let wallet=provider.publicKey.toString(),timestamp=Date.now(),message=`NBD BAGWORKERS TASK\nParticipant: ${participant.id}\nTask: ${task_id}\nWallet: ${wallet}\nProof: ${proof_url}\nTimestamp: ${timestamp}`,signature=await sign(message);await call({action:"submit",participant_id:participant.id,task_id,wallet,proof_url,proof_text,timestamp,message,signature});$("submitmsg").textContent="Submitted for review. Points appear after approval.";$("proofurl").value="";$("prooftext").value=""}catch(e){$("submitmsg").textContent=e.message}}
-$("connect").onclick=connect;$("register").onclick=register;$("submit").onclick=submit;document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;drawTasks()});
-try{participant=JSON.parse(localStorage.getItem("nbd_bw_participant")||"null");if(participant)showProfile()}catch{}refresh();setInterval(refresh,45000);
-</script></body></html>
+
+<div class="hero">
+  <small>NAUGHTY BY DEFAULT PRESENTS</small>
+  <h1>HOLD. <span>BUILD.</span><br>PROMOTE.</h1>
+  <p>
+    Two ways to contribute. Hold NBD and build your bag, or work without
+    holding. Earn points for quality contributions. The more value you
+    bring, the greater your share of the task reward pool.
+  </p>
+  <div class="mint">
+    SOLANA TOKEN MINT<br>
+    Cc6a9KAdt4Q4c8bj2NPXBKVPaJ55RUrNAqgrGKqSjupx
+  </div>
+  <p style="margin-top:17px">
+    <button class="btn" id="joinbutton">JOIN BAGWORKERS</button>
+  </p>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <small>LEADERBOARD MEMBERS</small>
+    <strong id="members">—</strong>
+  </div>
+  <div class="stat">
+    <small>APPROVED POINTS</small>
+    <strong id="points">—</strong>
+  </div>
+  <div class="stat">
+    <small>TASK REWARD POOL</small>
+    <strong id="pool">$0</strong>
+  </div>
+</div>
+
+<section class="section">
+  <h2>Choose your track</h2>
+  <p>Both tracks earn task points. Holding NBD is optional.</p>
+
+  <div class="tracks">
+    <div class="track">
+      <span class="tag">TRACK A · HOLDER</span>
+      <h3>Hold the coin and grow</h3>
+      <p>
+        Earn task points and qualify for your proportional share of the
+        dollar-denominated task reward pool. Eligible holders also receive
+        50% additional NBD tokens on their verified eligible holdings at
+        bonding-curve graduation, subject to the published snapshot and
+        holding rules.
+      </p>
+    </div>
+
+    <div class="track">
+      <span class="tag">TRACK B · OPEN</span>
+      <h3>Bagwork without holding</h3>
+      <p>
+        No token purchase or holding requirement. Create memes, videos,
+        raids, spaces and useful content. Earn points for approved
+        contributions and share in the task reward pool.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="join">
+  <h2>Bagworker registration</h2>
+  <p>
+    Connect a Solana wallet. Signing verifies wallet ownership;
+    it does not send a transaction.
+  </p>
+
+  <div class="panel">
+    <div id="walletmsg" class="notice">
+      Choose a detected Solana wallet and connect to begin.
+    </div>
+
+    <div id="reg" class="hidden">
+      <div class="formgrid">
+        <div>
+          <label class="muted">Social username</label>
+          <input id="username" placeholder="@yourusername" maxlength="50">
+        </div>
+        <div>
+          <label class="muted">Participation track</label>
+          <select id="track">
+            <option value="holder">Holder + Bagworker</option>
+            <option value="non_holder">Non-holder Bagworker</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="muted">Referral code (optional)</label>
+      <input id="referral" placeholder="Recruiter's code">
+
+      <button class="btn" id="register">SIGN & REGISTER</button>
+      <p class="msg" id="regmsg"></p>
+    </div>
+
+    <div id="profile" class="hidden">
+      <div class="notice">
+        Registered as <b id="pname"></b> · <span id="ptrack"></span>
+        <br>
+        Your referral code: <b id="refcode"></b>
+        <button class="btn alt" id="copyref">COPY</button>
+        <br>
+        Approved points: <b id="mypts">0</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Tasks and missions</h2>
+  <p>
+    Submit public proof. Reviewers award points within the listed range
+    based on quality, originality, reach and impact.
+  </p>
+
+  <div class="tabs">
+    <button class="tab active" data-filter="all">ALL</button>
+    <button class="tab" data-filter="daily">DAILY</button>
+    <button class="tab" data-filter="weekly">WEEKLY</button>
+  </div>
+
+  <div class="taskgrid" id="tasks">
+    <div class="empty">Loading tasks…</div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Submit completed work</h2>
+
+  <div class="panel">
+    <label class="muted">Mission</label>
+    <select id="taskid">
+      <option value="">Connect and register first</option>
+    </select>
+
+    <label class="muted">Public proof URL</label>
+    <input id="proofurl" placeholder="Link to X post, video, Space, article, etc.">
+
+    <label class="muted">Describe your contribution</label>
+    <textarea id="prooftext"
+      placeholder="What did you create or do? What was the reach or result?"></textarea>
+
+    <button class="btn" id="submit">SIGN & SUBMIT PROOF</button>
+    <p class="msg" id="submitmsg"></p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Bagworkers leaderboard</h2>
+  <p>Ranked by approved points. Refreshed automatically.</p>
+
+  <div class="panel" style="overflow-x:auto">
+    <table class="board">
+      <thead>
+        <tr>
+          <th>RANK</th>
+          <th>BAGWORKER</th>
+          <th>TRACK</th>
+          <th>TASKS</th>
+          <th>POINTS</th>
+        </tr>
+      </thead>
+      <tbody id="board">
+        <tr><td colspan="5" class="empty">Loading…</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="notice">
+  <b>Reward policy:</b> Points are not cash and do not guarantee a fixed
+  value. At graduation, the published task reward pool is divided
+  proportionally among eligible approved points. The separate 50% holding
+  bonus is paid in NBD tokens to eligible holders based on verified
+  balances and the published snapshot/holding rules. Reward pool, snapshot
+  date, minimum holding period and payout rules must be announced before
+  graduation.
+</div>
+
+</main>
+
+<div class="footer">
+  NBD BAGWORKERS · SOLANA · NAUGHTY BY DEFAULT
+</div>
+</div>
+
+<script type="module">
+const API =
+  "https://crcjqloicrucpygrzszb.supabase.co/functions/v1/nbd-bagworkers";
+
+const KEY =
+  "sb_publishable_WNft9hmjV-lPw3fs20bv7Q_4ahrmAg3";
+
+const HEADERS = {
+  "Content-Type": "application/json",
+  "apikey": KEY,
+  "Authorization": "Bearer " + KEY
+};
+
+const $ = id => document.getElementById(id);
+
+let provider = null;
+let standardWallet = null;
+let standardAccount = null;
+let walletKind = "";
+let participant = null;
+let tasks = [];
+let board = [];
+let filter = "all";
+let walletOptions = [];
+
+function walletAddress() {
+  if (standardAccount) return standardAccount.address;
+  if (provider?.publicKey) return provider.publicKey.toString();
+  return "";
+}
+
+function shortAddress(address) {
+  return address ? address.slice(0, 5) + "…" + address.slice(-5) : "";
+}
+
+async function call(body) {
+  const response = await fetch(API, {
+    method: "POST",
+    headers: HEADERS,
+    body: JSON.stringify(body)
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Request failed");
+  }
+
+  return data;
+}
+
+function b58(bytes) {
+  const alphabet =
+    "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+
+  let digits = [0];
+
+  for (const byte of bytes) {
+    let carry = byte;
+
+    for (let i = 0; i < digits.length; i++) {
+      carry += digits[i] * 256;
+      digits[i] = carry % 58;
+      carry = Math.floor(carry / 58);
+    }
+
+    while (carry) {
+      digits.push(carry % 58);
+      carry = Math.floor(carry / 58);
+    }
+  }
+
+  let output = "";
+
+  for (let i = 0; i < bytes.length && bytes[i] === 0; i++) {
+    output += "1";
+  }
+
+  for (let i = digits.length - 1; i >= 0; i--) {
+    output += alphabet[digits[i]];
+  }
+
+  return output;
+}
+
+function bytesToBase58(value) {
+  return b58(new Uint8Array(value));
+}
+
+function legacyWallets() {
+  const found = [];
+
+  if (window.phantom?.solana?.isPhantom) {
+    found.push({
+      name: "Phantom",
+      type: "legacy",
+      provider: window.phantom.solana
+    });
+  }
+
+  if (window.solflare?.isSolflare) {
+    found.push({
+      name: "Solflare",
+      type: "legacy",
+      provider: window.solflare
+    });
+  }
+
+  if (window.backpack?.solana) {
+    found.push({
+      name: "Backpack",
+      type: "legacy",
+      provider: window.backpack.solana
+    });
+  }
+
+  if (window.okxwallet?.solana) {
+    found.push({
+      name: "OKX Wallet",
+      type: "legacy",
+      provider: window.okxwallet.solana
+    });
+  }
+
+  if (window.solana && !found.some(x => x.provider === window.solana)) {
+    found.push({
+      name: window.solana.isPhantom ? "Phantom" : "Solana Wallet",
+      type: "legacy",
+      provider: window.solana
+    });
+  }
+
+  return found;
+}
+
+function addWallet(wallet) {
+  if (!wallet || !wallet.features) return;
+
+  const connectFeature = wallet.features["standard:connect"];
+  const signFeature = wallet.features["solana:signMessage"];
+
+  if (!connectFeature || !signFeature) return;
+
+  if (walletOptions.some(x => x.wallet === wallet)) return;
+
+  const solanaAccount = (wallet.accounts || []).find(account =>
+    (account.chains || []).some(chain =>
+      chain.startsWith("solana:")
+    )
+  );
+
+  walletOptions.push({
+    name: wallet.name || "Solana Wallet",
+    type: "standard",
+    wallet
+  });
+
+  renderWalletOptions();
+}
+
+function renderWalletOptions() {
+  const select = $("walletchoice");
+  const oldValue = select.value;
+
+  select.innerHTML = "";
+
+  if (!walletOptions.length) {
+    select.innerHTML = '<option value="">No wallet detected</option>';
+    return;
+  }
+
+  select.innerHTML = '<option value="">Choose wallet</option>';
+
+  walletOptions.forEach((item, index) => {
+    const option = document.createElement("option");
+    option.value = String(index);
+    option.textContent = item.name;
+    select.appendChild(option);
+  });
+
+  if (oldValue && walletOptions[Number(oldValue)]) {
+    select.value = oldValue;
+  } else if (walletOptions.length === 1) {
+    select.value = "0";
+  }
+}
+
+async function discoverWallets() {
+  walletOptions = legacyWallets();
+
+  renderWalletOptions();
+
+  try {
+    const module = await import(
+      "https://esm.sh/@wallet-standard/app"
+    );
+
+    const registry = module.getWallets();
+
+    const collect = wallets => {
+      (wallets || []).forEach(addWallet);
+    };
+
+    collect(registry.get());
+
+    registry.on("register", event => {
+      collect(event.wallets);
+    });
+
+  } catch (error) {
+    console.warn("Wallet Standard discovery unavailable:", error);
+  }
+
+  renderWalletOptions();
+}
+
+async function connect() {
+  try {
+    const selected = $("walletchoice").value;
+
+    if (selected === "") {
+      throw new Error("Choose a wallet first.");
+    }
+
+    const item = walletOptions[Number(selected)];
+
+    if (!item) {
+      throw new Error("Wallet not found. Refresh and try again.");
+    }
+
+    $("connect").disabled = true;
+    $("connect").textContent = "CONNECTING...";
+
+    provider = null;
+    standardWallet = null;
+    standardAccount = null;
+    walletKind = "";
+
+    if (item.type === "legacy") {
+      provider = item.provider;
+
+      const result = await provider.connect();
+
+      if (result?.publicKey && !provider.publicKey) {
+        provider.publicKey = result.publicKey;
+      }
+
+      if (!provider.publicKey) {
+        throw new Error("Could not read the connected wallet address.");
+      }
+
+      walletKind = "legacy";
+
+    } else {
+      standardWallet = item.wallet;
+
+      const connectFeature =
+        standardWallet.features["standard:connect"];
+
+      const result = await connectFeature.connect();
+
+      const accounts = result.accounts || [];
+
+      standardAccount = accounts.find(account =>
+        (account.chains || []).some(chain =>
+          chain.startsWith("solana:")
+        )
+      );
+
+      if (!standardAccount) {
+        throw new Error("No Solana account found in this wallet.");
+      }
+
+      walletKind = "standard";
+    }
+
+    const address = walletAddress();
+
+    if (!address) {
+      throw new Error("Wallet connection did not return an address.");
+    }
+
+    $("connect").textContent = shortAddress(address);
+    $("walletmsg").textContent =
+      "Connected wallet: " + address;
+
+    $("reg").classList.remove("hidden");
+    $("status").textContent = "WALLET CONNECTED";
+
+    if (participant && participant.wallet_address !== address) {
+      participant = null;
+      localStorage.removeItem("nbd_bw_participant");
+      $("profile").classList.add("hidden");
+      $("reg").classList.remove("hidden");
+    }
+
+  } catch (error) {
+    $("walletmsg").textContent = error.message;
+    $("status").textContent = "NOT CONNECTED";
+  } finally {
+    $("connect").disabled = false;
+
+    if (!walletAddress()) {
+      $("connect").textContent = "CONNECT";
+    }
+  }
+}
+
+async function signMessage(message) {
+  const encoded = new TextEncoder().encode(message);
+
+  if (walletKind === "legacy" && provider) {
+    if (!provider.signMessage) {
+      throw new Error("This wallet does not support message signing.");
+    }
+
+    const result = await provider.signMessage(encoded, "utf8");
+
+    return bytesToBase58(result.signature || result);
+  }
+
+  if (walletKind === "standard" && standardWallet && standardAccount) {
+    const feature =
+      standardWallet.features["solana:signMessage"];
+
+    if (!feature) {
+      throw new Error("This wallet does not support message signing.");
+    }
+
+    const results = await feature.signMessage({
+      account: standardAccount,
+      message: encoded
+    });
+
+    if (!results || !results[0]?.signature) {
+      throw new Error("Wallet did not return a signature.");
+    }
+
+    return bytesToBase58(results[0].signature);
+  }
+
+  throw new Error("Connect a wallet before signing.");
+}
+
+function esc(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+async function register() {
+  try {
+    if (!walletAddress()) {
+      await connect();
+    }
+
+    if (!walletAddress()) return;
+
+    const username = $("username").value.trim();
+    const track = $("track").value;
+    const timestamp = Date.now();
+    const wallet = walletAddress();
+
+    if (!username) {
+      throw new Error("Enter your social username.");
+    }
+
+    const message =
+`NBD BAGWORKERS SIGN-IN
+Action: register
+Wallet: ${wallet}
+Username: ${username}
+Track: ${track}
+Timestamp: ${timestamp}`;
+
+    $("register").disabled = true;
+    $("register").textContent = "SIGNING...";
+
+    const signature = await signMessage(message);
+
+    const data = await call({
+      action: "register",
+      wallet,
+      username,
+      track,
+      referral_code: $("referral").value.trim(),
+      timestamp,
+      message,
+      signature
+    });
+
+    participant = data.participant;
+
+    localStorage.setItem(
+      "nbd_bw_participant",
+      JSON.stringify(participant)
+    );
+
+    showProfile();
+
+    $("regmsg").textContent = "Registration successful.";
+
+    await refresh();
+
+  } catch (error) {
+    $("regmsg").textContent = error.message;
+  } finally {
+    $("register").disabled = false;
+    $("register").textContent = "SIGN & REGISTER";
+  }
+}
+
+function showProfile() {
+  if (!participant) return;
+
+  $("reg").classList.add("hidden");
+  $("profile").classList.remove("hidden");
+
+  $("pname").textContent = participant.username || "";
+  $("ptrack").textContent =
+    participant.track === "holder"
+      ? "Holder + Bagworker"
+      : "Non-holder Bagworker";
+
+  $("refcode").textContent =
+    participant.referral_code || "Not assigned";
+}
+
+function drawTasks() {
+  const filtered = tasks.filter(task =>
+    filter === "all" || task.cadence === filter
+  );
+
+  $("tasks").innerHTML = filtered.map(task => `
+    <article class="task">
+      <h3>${esc(task.title)}</h3>
+      <p>${esc(task.description)}</p>
+      <div class="taskfoot">
+        <span class="pts">
+          ${task.points_min}–${task.points_max} POINTS
+        </span>
+        <button class="btn alt select-task"
+          data-id="${esc(task.id)}">SELECT</button>
+      </div>
+      <p>
+        ${esc(String(task.cadence || "").toUpperCase())}
+        · limit ${esc(task.daily_limit)}
+      </p>
+    </article>
+  `).join("") || '<div class="empty">No tasks listed.</div>';
+
+  $("taskid").innerHTML =
+    '<option value="">Select a task</option>' +
+    tasks.map(task => `
+      <option value="${esc(task.id)}">${esc(task.title)}</option>
+    `).join("");
+}
+
+function drawBoard() {
+  $("board").innerHTML = board.map((person, index) => `
+    <tr>
+      <td>#${index + 1}</td>
+      <td>
+        <b>${esc(person.username)}</b><br>
+        <span class="wallet">
+          ${esc(shortAddress(person.wallet_address))}
+        </span>
+      </td>
+      <td>
+        ${person.track === "holder" ? "HOLDER" : "OPEN"}
+      </td>
+      <td>${Number(person.approved_tasks || 0)}</td>
+      <td><b>${Number(person.total_points || 0).toLocaleString()}</b></td>
+    </tr>
+  `).join("") ||
+  '<tr><td colspan="5" class="empty">No approved points yet.</td></tr>';
+}
+
+async function refresh() {
+  try {
+    const data = await call({ action: "data" });
+
+    tasks = data.tasks || [];
+    board = data.leaderboard || [];
+
+    $("status").textContent =
+      data.config?.graduation_status === "graduated"
+        ? "GRADUATED"
+        : "BAGWORKING OPEN";
+
+    $("members").textContent = board.length;
+
+    $("points").textContent = board.reduce(
+      (sum, person) => sum + Number(person.total_points || 0),
+      0
+    ).toLocaleString();
+
+    $("pool").textContent =
+      "$" + Number(
+        data.config?.task_reward_pool_usd || 0
+      ).toLocaleString();
+
+    drawTasks();
+    drawBoard();
+
+    if (participant) {
+      const mine = board.find(person =>
+        person.id === participant.id
+      );
+
+      $("mypts").textContent =
+        Number(mine?.total_points || 0);
+    }
+
+  } catch (error) {
+    $("status").textContent = "API OFFLINE";
+    console.error("Bagworkers refresh failed:", error);
+  }
+}
+
+async function submitTask() {
+  try {
+    if (!walletAddress() || !participant) {
+      throw new Error("Connect and register first.");
+    }
+
+    const task_id = $("taskid").value;
+    const proof_url = $("proofurl").value.trim();
+    const proof_text = $("prooftext").value.trim();
+
+    if (!task_id || proof_text.length < 5) {
+      throw new Error("Choose a mission and describe your work.");
+    }
+
+    const wallet = walletAddress();
+    const timestamp = Date.now();
+
+    const message =
+`NBD BAGWORKERS TASK
+Participant: ${participant.id}
+Task: ${task_id}
+Wallet: ${wallet}
+Proof: ${proof_url}
+Timestamp: ${timestamp}`;
+
+    $("submit").disabled = true;
+    $("submit").textContent = "SIGNING...";
+
+    const signature = await signMessage(message);
+
+    await call({
+      action: "submit",
+      participant_id: participant.id,
+      task_id,
+      wallet,
+      proof_url,
+      proof_text,
+      timestamp,
+      message,
+      signature
+    });
+
+    $("submitmsg").textContent =
+      "Submitted for review. Points appear after approval.";
+
+    $("proofurl").value = "";
+    $("prooftext").value = "";
+
+  } catch (error) {
+    $("submitmsg").textContent = error.message;
+  } finally {
+    $("submit").disabled = false;
+    $("submit").textContent = "SIGN & SUBMIT PROOF";
+  }
+}
+
+$("connect").addEventListener("click", connect);
+
+$("register").addEventListener("click", register);
+
+$("submit").addEventListener("click", submitTask);
+
+$("joinbutton").addEventListener("click", () => {
+  $("join").scrollIntoView({ behavior: "smooth" });
+});
+
+$("copyref").addEventListener("click", async () => {
+  const code = $("refcode").textContent;
+
+  try {
+    await navigator.clipboard.writeText(code);
+    $("copyref").textContent = "COPIED";
+  } catch {
+    $("copyref").textContent = "COPY FAILED";
+  }
+});
+
+$("tasks").addEventListener("click", event => {
+  const button = event.target.closest(".select-task");
+
+  if (!button) return;
+
+  $("taskid").value = button.dataset.id;
+
+  $("taskid").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(tab =>
+      tab.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    filter = button.dataset.filter;
+    drawTasks();
+  });
+});
+
+try {
+  participant = JSON.parse(
+    localStorage.getItem("nbd_bw_participant") || "null"
+  );
+
+  if (participant) showProfile();
+
+} catch {
+  participant = null;
+}
+
+await discoverWallets();
+await refresh();
+
+setInterval(refresh, 45000);
+</script>
+
+</body>
+</html>
